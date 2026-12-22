@@ -63,6 +63,19 @@ export function Picture({ name, kind, alt, className = '' }) {
     : <div className={`grid w-full place-items-center overflow-hidden bg-[#e9efe2] ${className}`}><Art kind={kind} label={`Illustration: ${alt}`} /></div>;
 }
 
+export const Gallery = ({ items }) => (
+  <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {items.map(({ src, caption }) => (
+      <li key={caption}>
+        <figure>
+          <img src={src} alt={`${caption} at Veda Biosciences`} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />
+          <figcaption className="mt-2 text-[15px] text-ink/70">{caption}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+);
+
 // Native <dialog>: focus trapping and Escape come from the browser.
 export function Modal({ open, onClose, title, children, drawer }) {
   const ref = useRef(null);

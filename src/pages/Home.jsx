@@ -1,7 +1,8 @@
 import { BadgeCheck } from 'lucide-react';
 import { CATEGORIES, PRODUCTS } from '../data.js';
 import { DOSAGE, WHY } from '../content.js';
-import { Section, Heading, Link, Picture } from '../components/ui.jsx';
+import { Section, Heading, Link, Picture, Gallery } from '../components/ui.jsx';
+import { gallery } from '../photos.js';
 import { go } from '../router.js';
 
 export default function Home({ pickFormat, pickCategory }) {
@@ -18,7 +19,7 @@ export default function Home({ pickFormat, pickCategory }) {
               <Link to="/products" className="btn-outline">View Our Products</Link>
             </div>
           </div>
-          <Picture name="hero" kind="range" alt="Range of supplement products" className="aspect-[4/3] rounded-lg" />
+          <Picture name="hero" kind="range" alt="Ribbon blender at the Veda Biosciences facility" className="aspect-[4/3] rounded-lg" />
         </div>
       </section>
 
@@ -30,7 +31,7 @@ export default function Home({ pickFormat, pickCategory }) {
 
       <Section>
         <div className="grid items-center gap-10 md:grid-cols-2">
-          <Picture name="about" kind="capsules" alt="Capsules and supplement packaging" className="aspect-[4/3] rounded-lg" />
+          <Picture name="about" kind="capsules" alt="Research and development lab at Veda Biosciences" className="aspect-[4/3] rounded-lg" />
           <div>
             <Heading title="About Veda Biosciences" />
             <p className="leading-relaxed">We are a trusted third-party nutraceutical manufacturing company committed to high-quality, science-backed wellness solutions. We partner with brands to make nutraceutical, herbal, sports nutrition and functional health products with a strong focus on quality, compliance and consistency.</p>
@@ -54,6 +55,14 @@ export default function Home({ pickFormat, pickCategory }) {
         </div>
         <p className="mt-8 text-center">We also make tablets, sachets and custom private label products. <Link to="/manufacturing" className="font-semibold text-olive underline">See manufacturing</Link></p>
       </Section>
+
+      {gallery.length >= 3 && (
+        <Section>
+          <Heading center title="Inside our facility" />
+          <Gallery items={[gallery[2], gallery[3], gallery[5] ?? gallery[0]]} />
+          <p className="mt-8 text-center"><Link to="/manufacturing" className="btn-outline">See the facility and video</Link></p>
+        </Section>
+      )}
 
       <Section>
         <Heading center title="Health categories" intro={`${PRODUCTS.length} formulations ready for your brand.`} />

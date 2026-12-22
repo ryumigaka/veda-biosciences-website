@@ -19,7 +19,7 @@ export default function About() {
             <p>We partner with brands to manufacture nutraceutical, herbal, sports nutrition and functional health products with a strong focus on quality, compliance and consistency.</p>
             <p>Whether you are a startup or an established company, we support your growth with scalable manufacturing solutions.</p>
           </div>
-          <Picture name="about" kind="range" alt="Supplement product range" className="aspect-[4/3] rounded-lg" />
+          <Picture name="about" kind="range" alt="Research and development lab at Veda Biosciences" className="aspect-[4/3] rounded-lg" />
         </div>
       </Section>
       <Section tint>

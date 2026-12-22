@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react';
-import { PageTitle, Section, Heading, Picture } from '../components/ui.jsx';
+import { PageTitle, Section, Heading, Gallery } from '../components/ui.jsx';
 import { DOSAGE, MORE_FORMATS, STEPS } from '../content.js';
-import { gallery, video } from '../photos.js';
+import { gallery, video, poster } from '../photos.js';
 
 const FAQS = [
   ['Can you develop a custom formulation?', 'Yes. We offer customised formulations and private labelling, including flavour profiles and stability trials.'],
@@ -37,11 +37,14 @@ export default function Manufacturing({ pickFormat, pickDosage }) {
 
       {(gallery.length > 0 || video) && (
         <Section>
-          <Heading title="Inside our facility" />
-          {video && <video src={video} controls preload="metadata" className="mb-5 w-full rounded-lg" />}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {gallery.map((src, i) => <img key={src} src={src} alt={`Veda Biosciences facility, photo ${i + 1}`} loading="lazy" className="aspect-[4/3] w-full rounded-lg object-cover" />)}
-          </div>
+          <Heading title="Inside our facility" intro="Our blending, sieving, packing, storage and R&D areas in Bawana, New Delhi." />
+          {video && (
+            <figure className="mb-10 flex flex-col items-center">
+              <video src={video} poster={poster} controls muted playsInline preload="metadata" aria-label="Walkthrough of the Veda Biosciences facility" className="max-h-[36rem] max-w-full rounded-lg bg-black" />
+              <figcaption className="mt-2 text-[15px] text-ink/70">Facility walkthrough (no sound)</figcaption>
+            </figure>
+          )}
+          <Gallery items={gallery} />
         </Section>
       )}
 

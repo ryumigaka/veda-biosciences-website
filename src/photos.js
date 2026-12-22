@@ -4,4 +4,14 @@ const byName = Object.fromEntries(Object.entries(files).map(([path, url]) => [pa
 
 export const photo = (name) => byName[name];
 export const video = Object.entries(files).find(([p]) => p.endsWith('factory.mp4'))?.[1];
-export const gallery = Object.keys(byName).filter((n) => /^factory-\d+$/.test(n)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).map((n) => byName[n]);
+export const poster = byName['factory-poster'];
+
+// factory-2-ribbon-blender.jpg -> second in the gallery, captioned "Ribbon blender".
+export const gallery = Object.keys(byName)
+  .map((n) => n.match(/^factory-(\d+)(?:-(.+))?$/))
+  .filter(Boolean)
+  .sort((a, b) => a[1] - b[1])
+  .map(([name, number, words]) => {
+    const text = words?.replaceAll('-', ' ').replace(' and ', ' & ');
+    return { src: byName[name], caption: text ? text[0].toUpperCase() + text.slice(1) : `Facility photo ${number}` };
+  });
