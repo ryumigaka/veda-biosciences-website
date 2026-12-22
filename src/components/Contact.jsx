@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MapPin, Phone, Mail, Upload, X, MessageCircle, Send, Copy } from 'lucide-react';
 import { CONTACT, PRODUCTS } from '../data.js';
-import { Section, Modal } from './ui.jsx';
+import { Block, Modal } from './ui.jsx';
 
 const PILLS = ['Powder', 'Liquid / RTD', 'Capsules', 'Gummies', 'Effervescent', 'Softgels', 'Tablets', 'Sachets', 'Custom R&D'];
 const COUNTRIES = ['India', 'United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Oman', 'Kuwait', 'United Kingdom', 'United States', 'Canada', 'Australia', 'Singapore', 'Malaysia', 'Nepal', 'Bangladesh', 'Sri Lanka', 'South Africa', 'Other'];
@@ -13,7 +13,7 @@ const Field = ({ label, ...props }) => (
   </label>
 );
 
-export default function Contact({ product, setProduct, forms, setForms }) {
+export default function Contact({ product, setProduct, forms, setForms, notes, setNotes }) {
   const [files, setFiles] = useState([]);
   const [over, setOver] = useState(false);
   const [message, setMessage] = useState('');
@@ -39,7 +39,7 @@ export default function Contact({ product, setProduct, forms, setForms }) {
   };
 
   return (
-    <Section>
+    <Block>
       <div className="grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
         <div className="min-w-0 space-y-4">
           {[[MapPin, 'Factory', CONTACT.address, CONTACT.map], [Phone, 'Phone / WhatsApp', CONTACT.phone, CONTACT.tel], [Mail, 'Email', CONTACT.email, `mailto:${CONTACT.email}`]].map(([Icon, t, v, href]) => (
@@ -66,7 +66,7 @@ export default function Contact({ product, setProduct, forms, setForms }) {
           <fieldset className="sm:col-span-2">
             <legend className="mb-2 text-sm font-semibold">Dosage forms</legend>
             <div className="flex flex-wrap gap-2">
-              {PILLS.map((p) => <button type="button" key={p} onClick={() => toggle(p)} aria-pressed={forms.includes(p)} className={`rounded-md border px-3.5 py-2 text-xs font-semibold ${forms.includes(p) ? 'border-olive bg-olive text-white' : 'border-line hover:border-olive'}`}>{p}</button>)}
+              {PILLS.map((p) => <button type="button" key={p} onClick={() => toggle(p)} aria-pressed={forms.includes(p)} className={`rounded-xl border px-3.5 py-2 text-xs font-semibold ${forms.includes(p) ? 'border-olive bg-olive text-white' : 'border-line hover:border-olive'}`}>{p}</button>)}
             </div>
           </fieldset>
           <label className="block text-sm font-semibold sm:col-span-2">Selected product of interest
@@ -74,14 +74,14 @@ export default function Contact({ product, setProduct, forms, setForms }) {
             <datalist id="products">{PRODUCTS.map((p) => <option key={p.name} value={p.name} />)}</datalist>
           </label>
           <label className="block text-sm font-semibold sm:col-span-2">Notes
-            <textarea name="notes" rows="3" className="field mt-1.5 font-normal" />
+            <textarea name="notes" rows="4" value={notes} onChange={(e) => setNotes(e.target.value)} className="field mt-1.5 font-normal" />
           </label>
           <div className="sm:col-span-2">
             <label
               onDragOver={(e) => { e.preventDefault(); setOver(true); }}
               onDragLeave={() => setOver(false)}
               onDrop={(e) => { e.preventDefault(); setOver(false); addFiles(e.dataTransfer.files); }}
-              className={`flex cursor-pointer flex-col items-center rounded-md border-2 border-dashed p-6 text-center text-sm focus-within:border-olive ${over ? 'border-olive bg-leaf/10' : 'border-line'}`}
+              className={`flex cursor-pointer flex-col items-center rounded-xl border-2 border-dashed p-6 text-center text-sm focus-within:border-olive ${over ? 'border-olive bg-leaf/10' : 'border-line'}`}
             >
               <Upload className="mb-2 text-olive" />
               <span className="font-semibold">Attach formulation sheet, COA or brief</span>
@@ -89,7 +89,7 @@ export default function Contact({ product, setProduct, forms, setForms }) {
               <input type="file" multiple accept=".pdf,.xls,.xlsx,.csv" className="sr-only" onChange={(e) => { addFiles(e.target.files); e.target.value = ''; }} />
             </label>
             {files.map((f, i) => (
-              <p key={i} className="mt-2 flex items-center justify-between gap-2 rounded-md bg-mist px-3 py-2 text-sm break-all">{f}
+              <p key={i} className="mt-2 flex items-center justify-between gap-2 rounded-xl bg-mist px-3 py-2 text-sm break-all">{f}
                 <button type="button" aria-label={`Remove ${f}`} onClick={() => setFiles((x) => x.filter((_, j) => j !== i))}><X size={14} /></button>
               </p>
             ))}
@@ -100,13 +100,13 @@ export default function Contact({ product, setProduct, forms, setForms }) {
 
       <Modal open={!!message} onClose={() => setMessage('')} title="One more step: send your enquiry">
         <p className="text-sm text-ink/70">Your enquiry is ready but <strong>not sent yet</strong>. Send it by WhatsApp or email{files.length > 0 && ' and attach your files there'}.</p>
-        <pre className="mt-4 max-h-56 overflow-auto rounded-md bg-mist p-4 text-sm whitespace-pre-wrap">{message}</pre>
+        <pre className="mt-4 max-h-56 overflow-auto rounded-xl bg-mist p-4 text-sm whitespace-pre-wrap">{message}</pre>
         <div className="mt-5 flex flex-wrap gap-3">
           <a className="btn-primary" target="_blank" rel="noreferrer" href={`${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`}><MessageCircle size={16} />Send on WhatsApp</a>
           <a className="btn-outline" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent('Manufacturing enquiry')}&body=${encodeURIComponent(message)}`}><Mail size={16} />Send by email</a>
           <button className="btn-outline" onClick={() => navigator.clipboard?.writeText(message).then(() => setCopied(true))}><Copy size={16} />{copied ? 'Copied' : 'Copy'}</button>
         </div>
       </Modal>
-    </Section>
+    </Block>
   );
 }

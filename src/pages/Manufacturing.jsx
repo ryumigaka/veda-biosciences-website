@@ -1,76 +1,68 @@
-import { ChevronDown } from 'lucide-react';
-import { PageTitle, Section, Heading, Gallery } from '../components/ui.jsx';
-import { DOSAGE, MORE_FORMATS, STEPS } from '../content.js';
-import { gallery, video, poster } from '../photos.js';
+import { photo, video, poster, gallery } from '../photos.js';
+import { PageHero, Block, Reveal, Ticks, Figure, Table } from '../components/ui.jsx';
 
-const FAQS = [
-  ['Can you develop a custom formulation?', 'Yes. We offer customised formulations and private labelling, including flavour profiles and stability trials.'],
-  ['What is the minimum order quantity?', 'It depends on the product, format and packaging. Batch sizes are flexible; send an enquiry for a specific figure.'],
-  ['Do you help with packaging and artwork?', 'Yes. Pack sizes and packaging are finalised with you, and you approve the label artwork before production.'],
-  ['Can you manufacture for export?', 'Our EU Halal certificate covers contract manufacturing and export of nutraceuticals, dietary supplements and beverage premixes. Tell us your destination market early.'],
-  ['What documents are needed to start?', 'GST, PAN and FSSAI details, followed by a signed manufacturing agreement.'],
-];
-
-export default function Manufacturing({ pickFormat, pickDosage }) {
+export function Facility() {
+  const pick = gallery.filter((g) => !/store/i.test(g.caption)).slice(1, 5);
   return (
     <>
-      <PageTitle title="Manufacturing" text="Nine dosage forms, private labelling and a clear process from idea to dispatch." />
-      <Section>
-        <Heading title="Dosage forms" />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {DOSAGE.map((d) => (
-            <article key={d.title} className="card flex flex-col">
-              <h3 className="text-xl font-semibold">{d.title}</h3>
-              <p className="mt-2 mb-5 text-[15px] text-ink/70">{d.text}</p>
-              <button onClick={() => pickFormat(d.filter)} aria-label={`View products: ${d.title}`} className="btn-outline mt-auto self-start">View products</button>
-            </article>
-          ))}
-          {MORE_FORMATS.map(([t, form, text]) => (
-            <article key={t} className="card flex flex-col">
-              <h3 className="text-xl font-semibold">{t}</h3>
-              <p className="mt-2 mb-5 text-[15px] text-ink/70">{text}</p>
-              <button onClick={() => pickDosage(form)} aria-label={`Enquire: ${t}`} className="btn-outline mt-auto self-start">Enquire</button>
-            </article>
-          ))}
+      <PageHero crumb="Manufacturing / Facility" title="Our Facility" intro="F-142, DSIIDC Phase-2, Bawana Industrial Area, New Delhi." tabs={[['built', 'Built for supplements'], ['equipment', 'Equipment'], ['capability', 'Capabilities'], ['walk', 'Walkthrough']]} />
+      <Block id="built" num="01" title="Built for supplements">
+        <div className="grid items-center gap-8 md:grid-cols-2">
+          <p className="leading-relaxed text-ink/75">Our unit has separate areas for research and development, raw and packing material storage, blending and sieving, and packing, with marked equipment zones and an easy-to-clean floor.</p>
+          <Figure src={photo('hero')} caption="Ribbon blender" />
         </div>
-      </Section>
+      </Block>
+      <Block id="equipment" num="02" title="Core equipment" tint>
+        <Table caption="On the floor" head={['Equipment', 'What it does']} rows={[['Ribbon blender', 'Mixes powder blends uniformly'], ['Double cone blender', 'Gentle blending of free-flowing powders and granules'], ['Vibro sifter', 'Sieves material to a consistent particle size'], ['Humidity chamber', 'Holds samples under controlled conditions for stability studies'], ['Stainless steel work tables', 'Hygienic handling and packing']]} />
+      </Block>
+      <Block id="capability" num="03" title="Dosage forms we offer">
+        <div className="flex flex-wrap gap-2">{['Powders & protein blends', 'Ready-to-drink beverages', 'Capsules', 'Pectin gummies', 'Effervescent tablets', 'Softgels', 'Tablets', 'Sachets', 'Custom private label & R&D'].map((x) => <Reveal key={x} className="rounded-full border border-line bg-mist px-4 py-2 text-sm font-semibold">{x}</Reveal>)}</div>
+      </Block>
+      <Block id="walk" num="04" title="Walk through the facility" tint>
+        <div className="grid items-center gap-8 lg:grid-cols-[auto_1fr]">
+          <video src={video} poster={poster} controls muted playsInline preload="metadata" aria-label="Walkthrough of the Veda Biosciences facility (no sound)" className="mx-auto max-h-[34rem] max-w-full rounded-3xl bg-night shadow-xl" />
+          <div className="grid gap-4 sm:grid-cols-2">{pick.map((g) => <Figure key={g.caption} src={g.src} caption={g.caption} />)}</div>
+        </div>
+      </Block>
+    </>
+  );
+}
 
-      {(gallery.length > 0 || video) && (
-        <Section>
-          <Heading title="Inside our facility" intro="Our blending, sieving, packing, storage and R&D areas in Bawana, New Delhi." />
-          {video && (
-            <figure className="mb-10 flex flex-col items-center">
-              <video src={video} poster={poster} controls muted playsInline preload="metadata" aria-label="Walkthrough of the Veda Biosciences facility" className="max-h-[36rem] max-w-full rounded-lg bg-black" />
-              <figcaption className="mt-2 text-[15px] text-ink/70">Facility walkthrough (no sound)</figcaption>
-            </figure>
-          )}
-          <Gallery items={gallery} />
-        </Section>
-      )}
+const STEPS = [
+  ['Product and formulation', 'Choose a catalogue formulation or brief us on a custom one.'],
+  ['MOQ, pricing and packaging', 'We agree quantity, price, flavour, pack size and packaging.'],
+  ['Agreement and KYC', 'The agreement is signed; GST, PAN and FSSAI documents are collected.'],
+  ['Label and artwork approval', 'You review and approve the label.'],
+  ['GMP manufacturing and QA testing', 'Your batch is produced with in-house quality control.'],
+  ['Inspection and dispatch', 'Goods are inspected, packed and sent across India or for export.'],
+];
 
-      <Section tint>
-        <Heading title="How we work with you" />
-        <ol className="grid gap-x-10 gap-y-8 md:grid-cols-2">
-          {STEPS.map(([t, d], i) => (
-            <li key={t} className="flex gap-4">
-              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-olive font-semibold text-white">{i + 1}</span>
-              <span><span className="block font-serif text-lg font-semibold text-deep">{t}</span><span className="text-ink/70">{d}</span></span>
-            </li>
-          ))}
+export function Process() {
+  return (
+    <>
+      <PageHero crumb="Manufacturing / Our Process" title="Our Process" intro="How a project moves from first conversation to dispatch." tabs={[['steps', 'Six steps'], ['roles', 'What each side brings']]} />
+      <Block id="steps" num="01" title="How a project moves">
+        <ol className="grid gap-4 md:grid-cols-3">
+          {STEPS.map(([t, d], i) => <Reveal as="li" key={t} delay={(i % 3) * 100} className="card lift"><span className="font-display text-4xl font-extrabold text-leaf/60">0{i + 1}</span><h3 className="mt-3 font-bold">{t}</h3><p className="mt-1.5 text-sm text-ink/65">{d}</p></Reveal>)}
         </ol>
-      </Section>
+      </Block>
+      <Block id="roles" num="02" title="What each side brings" tint>
+        <Table caption="The partnership" head={['What you bring', 'What we manage']} rows={[['Brand name and identity', 'Manufacturing equipment and process'], ['Target customer and price point', 'Formulation support and sampling'], ['Artwork approval', 'Quality assurance and control'], ['Sales and marketing', 'Production, packing and dispatch']]} />
+      </Block>
+    </>
+  );
+}
 
-      <Section>
-        <Heading title="Common questions" />
-        <div className="max-w-3xl divide-y divide-line border-y border-line">
-          {FAQS.map(([q, a]) => (
-            <details key={q} name="faq" className="group">
-              <summary className="flex list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">{q}<ChevronDown size={18} className="shrink-0 text-olive group-open:rotate-180" /></summary>
-              <p className="pb-4 text-ink/75">{a}</p>
-            </details>
-          ))}
-        </div>
-      </Section>
+export function RdLab() {
+  return (
+    <>
+      <PageHero crumb="Manufacturing / R&D Lab" title="R&D Lab" intro="Where formulations, flavours and samples are worked out before production." tabs={[['inside', 'Inside the lab'], ['support', 'Formulation support']]} />
+      <Block id="inside" num="01" title="Inside the lab">
+        <div className="grid gap-5 md:grid-cols-2"><Figure src={photo('about')} caption="Research & development" /><Figure src={photo('factory-9-humidity-chamber')} caption="Humidity chamber" /></div>
+      </Block>
+      <Block id="support" num="02" title="What formulation support covers" tint>
+        <Ticks items={['Selecting ingredients and dosage form', 'Flavour and sweetener profiles', 'Sample preparation for your approval', 'Stability trials', 'Label content aligned with FSSAI requirements']} />
+      </Block>
     </>
   );
 }

@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><canvas id="c"></canvas>
+<script type="module">
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/inter';
+import { createStage, KINDS } from '/src/three/pack.js';
+import { PRODUCTS } from '/src/data.js';
+import { CATEGORY_STYLE, slug } from '/src/theme.js';
+window.renderAll = async () => {
+  await Promise.all(['800 40px "Plus Jakarta Sans Variable"', '600 30px "Inter Variable"'].map((f) => document.fonts.load(f)));
+  const canvas = document.getElementById('c');
+  const stage = createStage(canvas, { preserve: true });
+  stage.resize(520, 520, 1);
+  return PRODUCTS.map((p) => {
+    stage.set({ kind: KINDS[p.format], brand: 'YOUR BRAND', name: p.name, sub: p.benefits[0], size: p.packs, ...CATEGORY_STYLE[p.category] });
+    stage.render(-0.12);
+    return [slug(p.name), canvas.toDataURL('image/webp', 0.82)];
+  });
+};
+</script>

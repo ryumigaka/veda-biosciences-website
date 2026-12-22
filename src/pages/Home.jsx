@@ -1,89 +1,129 @@
-import { BadgeCheck } from 'lucide-react';
-import { CATEGORIES, PRODUCTS } from '../data.js';
-import { DOSAGE, WHY } from '../content.js';
-import { Section, Heading, Link, Picture, Gallery } from '../components/ui.jsx';
-import { gallery } from '../photos.js';
-import { go } from '../router.js';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowRight, Download } from 'lucide-react';
+import { PRODUCTS, CATEGORIES } from '../data.js';
+import { SERVICES } from '../site.js';
+import { byName, styleOf, imageOf } from '../products.js';
+import { KINDS } from '../kinds.js';
+import { photo, video, poster } from '../photos.js';
+import { Link, Reveal, CountUp, Ticks, ArrowLink, Block, Figure } from '../components/ui.jsx';
+import Viewer from '../components/Viewer.jsx';
+import Certificates from '../components/Certificates.jsx';
+import catalogue from '../assets/veda-catalogue.pdf';
 
-export default function Home({ pickFormat, pickCategory }) {
+const HERO = [['Protein', 'Whey Protein Isolate (82.35% Protein)'], ['Beverage', 'Collagen Water'], ['Gummies', 'Sleep Gummies'], ['Capsules', 'PCOS Balance'], ['Softgels', 'Omega-3 Fish Oil Softgels']];
+
+function Hero() {
+  const [i, setI] = useState(0);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => setI((n) => (n + 1) % HERO.length), 4500);
+    return () => clearInterval(id);
+  }, [auto]);
+  const p = byName(HERO[i][1]);
+  const design = useMemo(() => ({ kind: KINDS[p.format], brand: 'Your Brand', name: p.name, sub: p.benefits[0], size: p.packs, ...styleOf(p) }), [p]);
+  return (
+    <section className="relative overflow-hidden bg-night text-white">
+      {video && <video src={video} poster={poster} autoPlay muted loop playsInline aria-hidden="true" tabIndex={-1} className="absolute inset-0 size-full object-cover opacity-20 blur-[2px] motion-reduce:hidden" />}
+      <div className="absolute inset-0 bg-gradient-to-r from-night via-night/85 to-night/40" />
+      <div className="wrap relative grid min-h-[40rem] items-center gap-6 pt-28 pb-10 lg:grid-cols-2">
+        <div>
+          <p className="kicker animate-[rise_.7s_ease_both] text-leaf">Third-party manufacturer · New Delhi</p>
+          <h1 className="mt-4 animate-[rise_.8s_.1s_ease_both] text-4xl leading-[1.08] font-extrabold md:text-6xl">Nutraceutical manufacturing, made for your brand.</h1>
+          <p className="mt-5 max-w-md animate-[rise_.8s_.2s_ease_both] text-white/70">Protein, capsules, gummies, softgels, effervescents and ready-to-drink beverages. Launch and grow a supplement brand without owning a factory.</p>
+          <div className="mt-8 flex animate-[rise_.8s_.3s_ease_both] flex-wrap gap-3">
+            <Link to="/request-a-quote" className="btn-light">Request a Quote<ArrowRight size={15} /></Link>
+            <a href={catalogue} download="Veda-Biosciences-Catalogue.pdf" className="btn border border-white/25 bg-white/10 hover:bg-white/20">Download Company Profile<Download size={15} /></a>
+          </div>
+        </div>
+        <div className="h-80 bg-[radial-gradient(circle_at_50%_55%,rgb(127_166_46/0.4),transparent_60%)] sm:h-[28rem]">
+          <Viewer design={design} label={p.name} fallback={imageOf(p.name)} />
+        </div>
+      </div>
+      <div className="wrap relative flex flex-wrap gap-2 pb-6">
+        {HERO.map(([label], n) => (
+          <button key={label} onClick={() => { setI(n); setAuto(false); }} aria-pressed={n === i} className={`kicker border-b-2 px-2 py-2 transition ${n === i ? 'border-leaf text-white' : 'border-white/15 text-white/50 hover:text-white'}`}>0{n + 1} {label}</button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const STATS = [[PRODUCTS.length, 'Ready formulations'], [8, 'Dosage forms'], [CATEGORIES.length, 'Product categories'], [5, 'Licences & certificates']];
+const BADGES = ['FSSAI Central Licensed', 'ISO 22000:2018 Food Safety', 'ISO 9001:2015 Quality', 'EU Halal Certified', 'Udyam MSME Registered', 'GMP practices'];
+const MODEL_IMAGES = ['Whey Protein Fusion (80% Protein)', 'Ashwagandha KSM-66 Gummies', 'Multivitamin & Mineral + Ginseng', 'Vitamin D3 + K2 Softgels'];
+
+export default function Home({ openCategory }) {
   return (
     <>
-      <section className="bg-mist">
-        <div className="wrap grid items-center gap-10 py-14 md:grid-cols-2 md:py-20">
-          <div>
-            <h1 className="text-4xl leading-tight font-semibold md:text-[3.25rem]">Third-party nutraceutical manufacturing you can trust</h1>
-            <p className="mt-5 text-lg leading-relaxed text-ink/75">Veda Biosciences manufactures health supplements, sports nutrition, functional beverages and herbal wellness products for brands, from our facility in New Delhi.</p>
-            <p className="mt-3 font-serif text-lg text-olive italic">Your Vision. Our Expertise. Better Health. Together.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/contact" className="btn-primary">Request a Quote</Link>
-              <Link to="/products" className="btn-outline">View Our Products</Link>
-            </div>
-          </div>
-          <Picture name="hero" kind="range" alt="Ribbon blender at the Veda Biosciences facility" className="aspect-[4/3] rounded-lg" />
-        </div>
-      </section>
-
-      <div className="bg-deep text-white">
-        <ul className="wrap grid gap-3 py-5 text-[15px] font-semibold sm:grid-cols-2 lg:grid-cols-4">
-          {['FSSAI Central Licensed', 'ISO 22000:2018 Food Safety', 'ISO 9001:2015 Quality', 'EU Halal Certified'].map((c) => <li key={c} className="flex items-center gap-2 lg:justify-center"><BadgeCheck size={20} className="text-[#b9d77a]" />{c}</li>)}
+      <Hero />
+      <dl className="grid grid-cols-2 bg-night text-white lg:grid-cols-4">
+        {STATS.map(([n, l]) => <div key={l} className="flex flex-col-reverse border-t border-l border-white/10 px-6 py-5"><dt className="kicker text-white/50">{l}</dt><dd className="font-display text-3xl font-extrabold"><CountUp to={n} /></dd></div>)}
+      </dl>
+      <div className="overflow-hidden border-b border-line py-3" aria-label="Certifications">
+        <ul className="flex w-max animate-[marquee_28s_linear_infinite] hover:[animation-play-state:paused]">
+          {[...BADGES, ...BADGES, ...BADGES, ...BADGES].map((b, i) => <li key={i} aria-hidden={i >= BADGES.length} className="kicker flex items-center gap-2 px-6 text-ink/60"><span className="size-1.5 rounded-full bg-leaf" />{b}</li>)}
         </ul>
       </div>
 
-      <Section>
+      <Block>
         <div className="grid items-center gap-10 md:grid-cols-2">
-          <Picture name="about" kind="capsules" alt="Research and development lab at Veda Biosciences" className="aspect-[4/3] rounded-lg" />
-          <div>
-            <Heading title="About Veda Biosciences" />
-            <p className="leading-relaxed">We are a trusted third-party nutraceutical manufacturing company committed to high-quality, science-backed wellness solutions. We partner with brands to make nutraceutical, herbal, sports nutrition and functional health products with a strong focus on quality, compliance and consistency.</p>
-            <Link to="/about" className="btn-outline mt-6">More about us</Link>
+          <Figure src={photo('about')} caption="Research & development" />
+          <Reveal>
+            <h2 className="text-3xl font-extrabold">A manufacturing partner for your brand. <span className="accent">From idea to dispatch.</span></h2>
+            <p className="mt-4 mb-5 text-ink/70">Veda Biosciences is a third-party nutraceutical manufacturer. We make nutraceutical, herbal, sports nutrition and functional health products with a strong focus on quality, compliance and consistency.</p>
+            <Ticks items={['Private labelling under your brand name', 'Custom formulations, flavours and packaging', 'Flexible batch sizes for new and established brands']} />
+            <div className="mt-6"><ArrowLink to="/our-story">Read our story</ArrowLink></div>
+          </Reveal>
+        </div>
+      </Block>
+
+      <Block tint title={<>What we do. <span className="accent">Four production models.</span></>}>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {SERVICES.map((s, i) => (
+            <Reveal key={s.slug} delay={i * 90}>
+              <Link to={`/services/${s.slug}`} className="lift group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white">
+                <span className="block bg-[#e9f0e1]"><img src={imageOf(MODEL_IMAGES[i])} alt="" loading="lazy" className="aspect-square w-full object-contain transition duration-700 group-hover:scale-110" /></span>
+                <span className="block grow p-5"><span className="block font-display font-bold">{s.name}</span><span className="mt-1.5 block text-sm text-ink/65">{s.short}</span><span className="mt-4 flex items-center gap-1 text-sm font-semibold text-olive">Learn more<ArrowRight size={14} /></span></span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </Block>
+
+      <section className="py-14">
+        <Reveal className="wrap">
+          <div className="grid overflow-hidden rounded-3xl bg-night text-white md:grid-cols-2">
+            <img src={photo('factory-3-double-cone-blender')} alt="Double cone blender in our production area" loading="lazy" className="size-full max-h-[28rem] object-cover" />
+            <div className="p-8 md:p-10">
+              <h2 className="text-3xl font-extrabold">Inside the facility. <span className="text-leaf">Built for supplements.</span></h2>
+              <p className="mt-4 mb-6 text-sm text-white/65">Dedicated areas for development, blending, packing and material storage in Bawana Industrial Area.</p>
+              <div className="[&_svg]:text-leaf"><Ticks items={['Ribbon and double cone blenders', 'Vibro sifter', 'In-house R&D lab with humidity chamber', 'Separate packing area and material store']} /></div>
+              <div className="mt-6"><ArrowLink to="/facility" className="text-white">See the facility</ArrowLink></div>
+            </div>
           </div>
+        </Reveal>
+      </section>
+
+      <Block title={<>{PRODUCTS.length} formulations. <span className="accent">{CATEGORIES.length} categories.</span></>} intro="Ready recipes you can launch under your own brand, or use as the starting point for your own.">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {CATEGORIES.map((c, i) => {
+            const list = PRODUCTS.filter((p) => p.category === c);
+            return (
+              <Reveal key={c} delay={(i % 3) * 70}>
+                <button onClick={() => openCategory(c)} className="lift group flex w-full items-center gap-4 rounded-2xl border border-line bg-white p-4 text-left">
+                  <img src={imageOf(list[0].name)} alt="" loading="lazy" className="size-24 shrink-0 rounded-xl bg-mist object-contain transition duration-500 group-hover:scale-110" />
+                  <span><span className="kicker block text-leaf">{String(i + 1).padStart(2, '0')} / {CATEGORIES.length}</span><span className="block font-display font-bold">{c}</span><span className="text-xs text-ink/55">{list.length} products</span></span>
+                </button>
+              </Reveal>
+            );
+          })}
         </div>
-      </Section>
+      </Block>
 
-      <Section tint>
-        <Heading center title="What we manufacture" intro="Choose a dosage form to see the products we make in it." />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {DOSAGE.map((d) => (
-            <button key={d.title} onClick={() => pickFormat(d.filter)} className="group overflow-hidden rounded-lg border border-line bg-white text-left hover:border-olive">
-              <Picture name={d.kind} kind={d.kind} alt={d.title} className="aspect-[16/10]" />
-              <span className="block p-5">
-                <span className="block font-serif text-xl font-semibold text-deep group-hover:text-olive">{d.title}</span>
-                <span className="mt-1.5 block text-[15px] text-ink/70">{d.text}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-        <p className="mt-8 text-center">We also make tablets, sachets and custom private label products. <Link to="/manufacturing" className="font-semibold text-olive underline">See manufacturing</Link></p>
-      </Section>
-
-      {gallery.length >= 3 && (
-        <Section>
-          <Heading center title="Inside our facility" />
-          <Gallery items={[gallery[2], gallery[3], gallery[5] ?? gallery[0]]} />
-          <p className="mt-8 text-center"><Link to="/manufacturing" className="btn-outline">See the facility and video</Link></p>
-        </Section>
-      )}
-
-      <Section>
-        <Heading center title="Health categories" intro={`${PRODUCTS.length} formulations ready for your brand.`} />
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {CATEGORIES.map((c) => (
-            <li key={c}>
-              <button onClick={() => pickCategory(c)} className="flex w-full items-center justify-between gap-3 rounded-md bg-deep px-5 py-4 text-left font-semibold text-white hover:bg-olive">
-                {c}<span className="text-sm font-normal text-white/75">{PRODUCTS.filter((p) => p.category === c).length}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section tint>
-        <Heading center title="Why partner with us" />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {WHY.map(([t, d]) => <article key={t} className="card"><h3 className="text-lg font-semibold">{t}</h3><p className="mt-2 text-[15px] text-ink/70">{d}</p></article>)}
-        </div>
-        <div className="mt-10 text-center"><button onClick={() => go('/contact')} className="btn-primary">Start your project</button></div>
-      </Section>
+      <Block tint title={<>Accredited and <span className="accent">on the record.</span></>} intro="Open any frame to read the full document.">
+        <Certificates />
+      </Block>
     </>
   );
 }

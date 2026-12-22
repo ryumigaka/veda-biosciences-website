@@ -1,31 +1,26 @@
 # Veda Biosciences website
 
-Website for Veda Biosciences, a third-party nutraceutical and functional beverage contract manufacturer in New Delhi, India. Built with React, Tailwind CSS and Vite.
-
-## Features
-
-- Catalogue of 54 products with search, category and dosage-format filters
-- Product-to-quote form: "Inquire / Get MOQ" pre-fills the enquiry
-- Six pages: Home, About, Products, Manufacturing, Quality & Certificates, Contact
-- Certification details, catalogue download, process steps and FAQs
-- Responsive layout with a mobile menu
-
-## Run it
+Website for Veda Biosciences, a third-party nutraceutical manufacturer in New Delhi.
+React, Vite, Tailwind CSS and three.js.
 
 ```bash
 npm install
-npm run dev            # local preview
-npm run build          # hosted site -> dist/
-npm run build:preview  # one self-contained HTML file -> dist-preview/index.html
+npm run dev              # local development
+npm run build            # hosted build in dist/ (vercel.json handles page routes)
+npm run build:preview    # single HTML file in dist-preview/ that opens offline
+npm run render:products  # re-create the product images (needs Playwright + Chromium)
 ```
 
-Vercel and similar hosts detect it as a Vite project with no extra settings.
+## Where to change things
 
-- Text and contact details: `src/data.js` and `src/components/`
-- Certificate scans and catalogue PDF: `src/assets/`
-- Photos and factory video: `src/assets/photos/` (see the README there)
-- The enquiry form has no server: it prepares a WhatsApp or email message the visitor sends.
+| What | File |
+| --- | --- |
+| Phone, email, address, products | `src/data.js` |
+| Menu and footer links | `src/site.js` |
+| Page text | `src/pages/` |
+| Factory photos and video | `src/assets/photos/` |
+| Certificates | `src/assets/certs/`, `src/components/Certificates.jsx` |
+| 3D packs and labels | `src/three/pack.js`, colours in `src/theme.js` |
 
-## Rights
-
-The Veda Biosciences name, logo, catalogue and certificates belong to Veda Biosciences. They are not licensed for reuse.
+Product images are illustrative 3D renders, not photographs.
+The enquiry form has no server: it prepares a WhatsApp or email message that the visitor sends.
