@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ShieldCheck, BadgeCheck, Award, Globe, Factory, ClipboardCheck, ArrowRight } from 'lucide-react';
-import { Section, Modal } from './ui.jsx';
+import { ShieldCheck, BadgeCheck, Award, Globe, Factory, ClipboardCheck } from 'lucide-react';
+import { Section, Heading, Modal } from './ui.jsx';
 import fssai from '../assets/cert-fssai.jpg';
 import iso22000 from '../assets/cert-iso22000.jpg';
 import iso9001 from '../assets/cert-iso9001.jpg';
@@ -22,17 +22,18 @@ export default function Certifications() {
   const [c, setC] = useState(null);
   const rows = c && [['Number', c.no], ['Issued by', c.by], ['Scope', c.scope], ['Issued on', c.issued], ['Valid up to', c.valid]].filter(([, v]) => v);
   return (
-    <Section id="certifications" className="bg-white" eyebrow="Accreditations & compliance vault" title="Credentials you can check" intro="Licence and certificate numbers, issuing authorities and validity dates, open for your due diligence.">
+    <Section>
+      <Heading title="Our certifications" intro="Licence and certificate numbers, issuing authorities and validity dates." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {CERTS.map((x) => (
-          <article key={x.name} className="card lift flex flex-col bg-lab!">
+          <article key={x.name} className="card flex flex-col border-t-4 border-t-olive">
             <x.icon className="text-olive" size={30} />
-            <h3 className="mt-4 text-lg font-extrabold">{x.name}</h3>
-            {x.no && <p className="mt-2 font-mono text-xs break-all">{x.label}: {x.no}</p>}
+            <h3 className="mt-4 text-lg font-semibold">{x.name}</h3>
+            {x.no && <p className="mt-2 text-sm font-semibold break-all">{x.label}: {x.no}</p>}
             <p className="mt-2 mb-5 text-sm text-ink/65">{x.by ?? x.scope}</p>
             <div className="mt-auto flex items-center justify-between gap-2 border-t border-line pt-4">
-              <span className="label text-ink/60">{x.valid ? `Valid upto ${x.valid}` : x.no ? 'Registered' : 'In-house practice'}</span>
-              <button onClick={() => setC(x)} className="flex items-center gap-1 text-sm font-bold text-olive hover:underline" aria-label={`View details: ${x.name}`}>View details<ArrowRight size={14} /></button>
+              <span className="text-sm text-ink/60">{x.valid ? `Valid upto ${x.valid}` : x.no ? 'Registered' : 'In-house practice'}</span>
+              <button onClick={() => setC(x)} className="flex items-center gap-1 text-sm font-semibold text-olive hover:underline" aria-label={`View details: ${x.name}`}>View details</button>
             </div>
           </article>
         ))}
@@ -41,10 +42,10 @@ export default function Certifications() {
         {c && (
           <>
             <dl className="divide-y divide-line text-sm">
-              {rows.map(([k, v]) => <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 py-2.5"><dt className="label text-ink/55">{k}</dt><dd className="break-words">{v}</dd></div>)}
+              {rows.map(([k, v]) => <div key={k} className="grid grid-cols-[7rem_1fr] gap-3 py-2.5"><dt className="text-sm text-ink/55">{k}</dt><dd className="break-words">{v}</dd></div>)}
             </dl>
-            {c.verify && <p className="mt-4 text-sm">Check it with the issuer: <a href={c.verify} target="_blank" rel="noreferrer" className="font-bold break-all text-olive underline">{c.verify.replace('https://', '')}</a></p>}
-            {c.image && <img src={c.image} alt={`${c.name} certificate`} className="mt-4 w-full rounded-xl border border-line" />}
+            {c.verify && <p className="mt-4 text-sm">Check it with the issuer: <a href={c.verify} target="_blank" rel="noreferrer" className="font-semibold break-all text-olive underline">{c.verify.replace('https://', '')}</a></p>}
+            {c.image && <img src={c.image} alt={`${c.name} certificate`} className="mt-4 w-full rounded-md border border-line" />}
           </>
         )}
       </Modal>

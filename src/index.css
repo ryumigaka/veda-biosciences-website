@@ -1,41 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --color-deep: #1b3f2c;
   --color-olive: #4F6D1F;
   --color-olive-dark: #3d5518;
   --color-leaf: #7FA62E;
-  --color-forest: #0B140E;
-  --color-lab: #F8FAF6;
-  --color-line: #E2E8DF;
-  --color-ink: #17231a;
+  --color-mist: #f4f7f1;
+  --color-line: #e1e7dc;
+  --color-ink: #223028;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { @apply bg-lab text-ink font-sans antialiased; }
-h1, h2, h3 { letter-spacing: -0.02em; }
+body { @apply bg-white text-ink font-sans text-[17px] antialiased; }
+h1, h2, h3 { @apply font-serif text-deep; }
 :focus-visible { outline: 2px solid var(--color-leaf); outline-offset: 2px; }
 button, select, summary { cursor: pointer; }
 
-@utility label { @apply font-mono text-[11px] uppercase tracking-[0.14em]; }
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-[15px] font-semibold transition-colors; }
 @utility btn-primary { @apply btn bg-olive text-white hover:bg-olive-dark; }
-@utility btn-outline { @apply btn border border-olive/40 text-olive hover:bg-olive/5; }
-@utility field { @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none focus:border-olive focus:ring-2 focus:ring-leaf/30; }
-@utility card { @apply rounded-3xl border border-line bg-white p-6; }
-@utility lift { @apply transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-olive/10; }
+@utility btn-outline { @apply btn border border-olive text-olive hover:bg-mist; }
+@utility field { @apply w-full rounded-md border border-line bg-white px-4 py-3 text-base outline-none focus:border-olive focus:ring-2 focus:ring-leaf/25; }
+@utility card { @apply rounded-lg border border-line bg-white p-6; }
+@utility wrap { @apply mx-auto max-w-6xl px-5 lg:px-8; }
 
-/* Dot grid used behind dark panels */
-@utility dots { background-image: radial-gradient(rgb(127 166 46 / 0.22) 1px, transparent 1px); background-size: 26px 26px; }
-
-@keyframes float { 50% { transform: translateY(-9px); } }
-@keyframes drift { 50% { transform: translate(14px, -18px); } }
-
-dialog::backdrop { background: rgb(11 20 14 / 0.65); backdrop-filter: blur(4px); }
+dialog::backdrop { background: rgb(27 63 44 / 0.55); }
 body:has(dialog[open]) { overflow: hidden; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}

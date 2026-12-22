@@ -1,54 +1,43 @@
-// Original pack illustrations for the hero showcase (no stock photography).
-const Label = ({ x, y, w, h, title, sub }) => (
+// Simple pack illustrations, used until real photographs are added.
+const Label = ({ x, y, w, title }) => (
   <g>
-    <rect x={x} y={y} width={w} height={h} rx="6" fill="#fff" />
-    <text x={x + w / 2} y={y + 18} textAnchor="middle" fontSize="7" letterSpacing="2" fill="#4F6D1F" fontWeight="700">YOUR BRAND</text>
-    <text x={x + w / 2} y={y + h / 2 + 8} textAnchor="middle" fontSize="15" fontWeight="800" fill="#17231a">{title}</text>
-    <text x={x + w / 2} y={y + h - 12} textAnchor="middle" fontSize="7" letterSpacing="1" fill="#5d6b5f">{sub}</text>
+    <rect x={x} y={y} width={w} height="62" fill="#fff" />
+    <rect x={x} y={y} width={w} height="6" fill="#7FA62E" />
+    <text x={x + w / 2} y={y + 32} textAnchor="middle" fontSize="7" letterSpacing="1.5" fill="#4F6D1F">YOUR BRAND</text>
+    <text x={x + w / 2} y={y + 49} textAnchor="middle" fontSize="12" fontWeight="700" fill="#1b3f2c">{title}</text>
+  </g>
+);
+
+const Jar = ({ x, w, h, title, body = '#fff', cap = '#1b3f2c' }) => (
+  <g>
+    <rect x={x + w * 0.14} y={176 - h - 16} width={w * 0.72} height="20" rx="4" fill={cap} />
+    <rect x={x} y={176 - h} width={w} height={h} rx="14" fill={body} stroke="#c9d3c0" />
+    <Label x={x} y={176 - h * 0.66} w={w} title={title} />
+  </g>
+);
+
+const Capsule = ({ x, y, r }) => (
+  <g transform={`rotate(${r} ${x} ${y})`}>
+    <rect x={x - 16} y={y - 6} width="32" height="12" rx="6" fill="#fff" stroke="#c9d3c0" />
+    <path d={`M${x} ${y - 6}h10a6 6 0 0 1 0 12h-10z`} fill="#7FA62E" />
   </g>
 );
 
 const art = {
-  rtd: (
-    <>
-      <rect x="98" y="14" width="44" height="22" rx="5" fill="#4F6D1F" />
-      <path d="M102 36h36v18c0 14 26 20 26 46v150c0 10-8 18-18 18H94c-10 0-18-8-18-18V100c0-26 26-32 26-46z" fill="url(#liquid)" />
-      <Label x={76} y={128} w={88} h={92} title="PROTEIN" sub="WATER · 250 ml" />
-      <path d="M90 100v145" stroke="#fff" strokeWidth="6" strokeLinecap="round" opacity=".35" />
-    </>
-  ),
-  whey: (
-    <>
-      <rect x="66" y="40" width="108" height="32" rx="8" fill="#7FA62E" />
-      <rect x="50" y="70" width="140" height="198" rx="24" fill="#22331f" stroke="#7FA62E" strokeOpacity=".5" />
-      <Label x={62} y={112} w={116} h={108} title="WHEY" sub="PROTEIN · 1 kg" />
-    </>
-  ),
-  gummy: (
-    <>
-      <rect x="72" y="48" width="96" height="30" rx="8" fill="#e9eee4" />
-      <rect x="58" y="76" width="124" height="190" rx="22" fill="#fff" fillOpacity=".16" stroke="#fff" strokeOpacity=".4" />
-      {[[80,100],[112,92],[146,102],[96,122],[132,120],[78,238],[110,246],[144,236],[162,216]].map(([x,y]) => <rect key={`${x}${y}`} x={x-13} y={y-12} width="28" height="26" rx="11" fill="#c2415b" />)}
-      <Label x={68} y={138} w={104} h={82} title="GUMMIES" sub="PECTIN BASED" />
-    </>
-  ),
-  eff: (
-    <>
-      <rect x="88" y="26" width="64" height="30" rx="6" fill="#e9eee4" />
-      <rect x="84" y="54" width="72" height="214" rx="10" fill="#e8951f" />
-      <Label x={90} y={100} w={60} h={120} title="VIT C" sub="20 TABS" />
-      <ellipse cx="182" cy="252" rx="30" ry="14" fill="#f6b95a" /><ellipse cx="182" cy="246" rx="30" ry="14" fill="#ffd28a" />
-      {[[170,205,4],[190,185,6],[180,160,3],[198,215,3]].map(([x,y,r]) => <circle key={y} cx={x} cy={y} r={r} fill="#fff" opacity=".5" />)}
-    </>
-  ),
+  range: <><Jar x={34} w={82} h={124} title="WHEY" body="#24452f" cap="#4F6D1F" /><Jar x={128} w={66} h={96} title="CAPSULES" /><Jar x={204} w={58} h={78} title="GUMMIES" body="#f3d9de" cap="#4F6D1F" /><Capsule x={130} y={184} r={-14} /><Capsule x={176} y={188} r={22} /></>,
+  powders: <><Jar x={96} w={104} h={132} title="PROTEIN" body="#24452f" cap="#4F6D1F" /><ellipse cx="232" cy="176" rx="34" ry="10" fill="#d8c49a" /></>,
+  beverages: <><path d="M134 24h32v14l14 22v106q0 10-10 10h-40q-10 0-10-10V60l14-22z" fill="#cfe39b" /><rect x="132" y="16" width="36" height="14" rx="3" fill="#1b3f2c" /><Label x={120} y={92} w={60} title="WATER" /></>,
+  capsules: <><Jar x={104} w={84} h={112} title="CAPSULES" /><Capsule x={70} y={170} r={-20} /><Capsule x={220} y={164} r={30} /><Capsule x={236} y={182} r={-8} /></>,
+  gummies: <><Jar x={104} w={88} h={104} title="GUMMIES" body="#f3d9de" cap="#4F6D1F" />{[[66,168],[84,180],[218,172],[238,180]].map(([x,y]) => <rect key={x} x={x-9} y={y-9} width="18" height="17" rx="7" fill="#b8455c" />)}</>,
+  effervescent: <><rect x="122" y="22" width="46" height="18" rx="4" fill="#1b3f2c" /><rect x="120" y="36" width="50" height="140" rx="8" fill="#e9a33a" /><Label x={120} y={78} w={50} title="VIT C" /><ellipse cx="212" cy="174" rx="24" ry="10" fill="#f6c877" /></>,
+  softgels: <><Jar x={104} w={84} h={108} title="OMEGA-3" body="#e8d9a8" />{[[68,176,-20],[228,170,25],[250,183,-5]].map(([x,y,r]) => <ellipse key={x} cx={x} cy={y} rx="15" ry="8" fill="#e0a82e" transform={`rotate(${r} ${x} ${y})`} />)}</>,
 };
 
 export default function Art({ kind, label }) {
   return (
-    <svg viewBox="0 0 240 290" role="img" aria-label={label} className="mx-auto h-64 w-auto sm:h-72">
-      <defs><linearGradient id="liquid" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d9ef9f" /><stop offset="1" stopColor="#6f9428" /></linearGradient></defs>
-      <ellipse cx="120" cy="274" rx="90" ry="9" fill="#000" opacity=".3" />
-      {art[kind]}
+    <svg viewBox="0 0 296 200" role="img" aria-label={label} className="h-full max-h-96 w-full p-3">
+      <ellipse cx="148" cy="180" rx="120" ry="9" fill="#1b3f2c" opacity=".08" />
+      {art[kind] ?? art.range}
     </svg>
   );
 }

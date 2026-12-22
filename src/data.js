@@ -8,8 +8,8 @@ export const CONTACT = {
 };
 
 export const NAV = [
-  ['About', 'about'], ['Dosage Forms', 'dosage'], ['Product Catalog', 'catalog'], ['Certifications', 'certifications'],
-  ['Process', 'process'], ['Quality Policy', 'quality'], ['FAQs', 'faqs'],
+  ['Home', '/'], ['About', '/about'], ['Products', '/products'], ['Manufacturing', '/manufacturing'],
+  ['Quality & Certificates', '/quality'], ['Contact', '/contact'],
 ];
 
 export const FORMATS = ['All', 'Powder', 'Liquid', 'Capsule', 'Gummy', 'Effervescent', 'Softgel'];

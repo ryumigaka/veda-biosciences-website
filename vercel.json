@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/(about|products|manufacturing|quality|contact)", "destination": "/index.html" }]
+}

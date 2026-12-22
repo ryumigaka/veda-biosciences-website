@@ -6,7 +6,8 @@ Website for Veda Biosciences, a third-party nutraceutical and functional beverag
 
 - Catalogue of 54 products with search, category and dosage-format filters
 - Product-to-quote form: "Inquire / Get MOQ" pre-fills the enquiry
-- Certification details, catalogue download, process roadmap and FAQs
+- Six pages: Home, About, Products, Manufacturing, Quality & Certificates, Contact
+- Certification details, catalogue download, process steps and FAQs
 - Responsive layout with a mobile menu
 
 ## Run it
@@ -22,6 +23,7 @@ Vercel and similar hosts detect it as a Vite project with no extra settings.
 
 - Text and contact details: `src/data.js` and `src/components/`
 - Certificate scans and catalogue PDF: `src/assets/`
+- Photos and factory video: `src/assets/photos/` (see the README there)
 - The enquiry form has no server: it prepares a WhatsApp or email message the visitor sends.
 
 ## Rights

@@ -1,33 +1,28 @@
 import { NAV, CONTACT } from '../data.js';
-import { Logo } from './ui.jsx';
+import { Link } from './ui.jsx';
 
 export default function Footer() {
-  const link = 'text-sm text-white/65 hover:text-white';
+  const link = 'text-white/80 hover:text-white hover:underline';
   return (
-    <footer className="bg-forest pt-16 pb-28 text-white sm:pb-10">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
+    <footer className="bg-deep pt-14 pb-28 text-[15px] text-white sm:pb-8">
+      <div className="wrap">
+        <div className="grid gap-10 md:grid-cols-3">
           <div>
-            <Logo light />
-            <p className="mt-4 text-sm text-white/65">Your Vision. Our Expertise. Better Health. Together.</p>
+            <p className="font-serif text-xl">Veda Biosciences</p>
+            <p className="mt-3 max-w-xs text-white/75">Third-party nutraceutical and functional beverage manufacturing. Your Vision. Our Expertise. Better Health. Together.</p>
           </div>
           <nav aria-label="Footer">
-            <p className="label mb-4 text-leaf">Quick links</p>
-            <ul className="space-y-2">{NAV.map(([l, id]) => <li key={id}><a href={`#${id}`} className={link}>{l}</a></li>)}</ul>
+            <p className="mb-3 font-semibold">Pages</p>
+            <ul className="space-y-1.5">{NAV.map(([l, to]) => <li key={to}><Link to={to} className={link}>{l}</Link></li>)}</ul>
           </nav>
-          <div>
-            <p className="label mb-4 text-leaf">Dosage forms</p>
-            <ul className="space-y-2">{['Powders', 'RTD Beverages', 'Capsules', 'Gummies', 'Effervescents', 'Softgels', 'Tablets & Sachets'].map((d) => <li key={d}><a href="#dosage" className={link}>{d}</a></li>)}</ul>
-          </div>
-          <address className="space-y-3 text-sm text-white/65 not-italic">
-            <p className="label text-leaf">Contact</p>
-            <p>{CONTACT.address}</p>
+          <address className="space-y-2 not-italic">
+            <p className="mb-3 font-semibold">Contact</p>
+            <p className="text-white/75">{CONTACT.address}</p>
             <p><a href={CONTACT.tel} className={link}>{CONTACT.phone}</a></p>
             <p><a href={`mailto:${CONTACT.email}`} className={`${link} break-all`}>{CONTACT.email}</a></p>
           </address>
         </div>
-        <p className="label mt-12 border-y border-white/10 py-4 text-white/70">FSSAI 13325998000728 &nbsp;|&nbsp; ISO 22000 &nbsp;|&nbsp; ISO 9001 &nbsp;|&nbsp; EU Halal</p>
-        <p className="mt-5 text-xs text-white/50">© {new Date().getFullYear()} Veda Biosciences. All rights reserved. · vedabiosciences.com</p>
+        <p className="mt-10 border-t border-white/15 pt-5 text-sm text-white/65">© {new Date().getFullYear()} Veda Biosciences · FSSAI 13325998000728 · ISO 22000:2018 · ISO 9001:2015 · EU Halal</p>
       </div>
     </footer>
   );

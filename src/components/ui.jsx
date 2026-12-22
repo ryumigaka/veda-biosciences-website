@@ -1,32 +1,66 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import mark from '../assets/mark.png';
+import { href, go } from '../router.js';
+import { photo } from '../photos.js';
+import Art from './Art.jsx';
 
-export const Logo = ({ light }) => (
-  <span className="flex items-center gap-2.5">
-    <img src={mark} alt="" className="h-9 w-auto" />
-    <span className={`text-[15px] font-extrabold tracking-[0.06em] whitespace-nowrap ${light ? 'text-white' : 'text-olive'}`}>VEDA BIOSCIENCES</span>
-  </span>
-);
 export { mark };
 
-export const scrollToId = (id) => document.getElementById(id)?.scrollIntoView();
+export const Logo = () => (
+  <span className="flex items-center gap-2.5">
+    <img src={mark} alt="" className="h-10 w-auto" />
+    <span className="font-serif text-lg font-semibold tracking-wide whitespace-nowrap text-olive">VEDA BIOSCIENCES</span>
+  </span>
+);
 
-export function Section({ id, eyebrow, title, intro, children, className = '', dark }) {
+// A real link (works with open-in-new-tab) that navigates without reloading.
+export function Link({ to, onClick, ...props }) {
   return (
-    <section id={id} className={`py-20 md:py-28 ${className}`}>
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        {title && (
-          <header className="mb-12 max-w-2xl">
-            <p className={`label mb-3 ${dark ? 'text-leaf' : 'text-olive'}`}>{eyebrow}</p>
-            <h2 className={`text-3xl font-extrabold md:text-[2.6rem] md:leading-[1.12] ${dark ? 'text-white' : ''}`}>{title}</h2>
-            {intro && <p className={`mt-4 text-base leading-relaxed ${dark ? 'text-white/70' : 'text-ink/70'}`}>{intro}</p>}
-          </header>
-        )}
-        {children}
-      </div>
-    </section>
+    <a
+      {...props}
+      href={href(to)}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        onClick?.();
+        go(to);
+      }}
+    />
   );
+}
+
+export function Heading({ title, intro, center }) {
+  return (
+    <header className={`mb-10 max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
+      <h2 className="text-3xl font-semibold md:text-4xl">{title}</h2>
+      <span className={`mt-4 block h-0.5 w-14 bg-leaf ${center ? 'mx-auto' : ''}`} />
+      {intro && <p className="mt-4 leading-relaxed text-ink/75">{intro}</p>}
+    </header>
+  );
+}
+
+export const Section = ({ tint, children }) => (
+  <section className={`py-16 md:py-20 ${tint ? 'bg-mist' : ''}`}><div className="wrap">{children}</div></section>
+);
+
+export function PageTitle({ title, text }) {
+  return (
+    <div className="border-b border-line bg-mist py-14">
+      <div className="wrap">
+        <h1 className="text-4xl font-semibold md:text-5xl">{title}</h1>
+        <p className="mt-3 max-w-2xl text-lg text-ink/75">{text}</p>
+      </div>
+    </div>
+  );
+}
+
+// Shows the real photograph when one has been added, otherwise an illustration.
+export function Picture({ name, kind, alt, className = '' }) {
+  const src = photo(name);
+  return src
+    ? <img src={src} alt={alt} className={`w-full object-cover ${className}`} />
+    : <div className={`grid w-full place-items-center overflow-hidden bg-[#e9efe2] ${className}`}><Art kind={kind} label={`Illustration: ${alt}`} /></div>;
 }
 
 // Native <dialog>: focus trapping and Escape come from the browser.
@@ -45,13 +79,13 @@ export function Modal({ open, onClose, title, children, drawer }) {
       onClick={(e) => e.target === ref.current && onClose()}
       className={drawer
         ? 'my-0 mr-0 ml-auto h-dvh max-h-dvh w-[86vw] max-w-sm bg-white p-0 text-ink'
-        : 'm-auto max-h-[90dvh] w-[92vw] max-w-xl rounded-3xl bg-white p-0 text-ink shadow-2xl'}
+        : 'm-auto max-h-[90dvh] w-[92vw] max-w-xl rounded-lg bg-white p-0 text-ink shadow-2xl'}
     >
       {open && (
         <div className="p-6">
           <div className="mb-5 flex items-start justify-between gap-4">
-            <h3 className="text-xl font-extrabold">{title}</h3>
-            <button onClick={onClose} aria-label="Close" className="rounded-full border border-line p-2 hover:bg-lab"><X size={18} /></button>
+            <h3 className="text-xl font-semibold">{title}</h3>
+            <button onClick={onClose} aria-label="Close" className="rounded-md border border-line p-2 hover:bg-mist"><X size={18} /></button>
           </div>
           {children}
         </div>
