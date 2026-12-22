@@ -1,7 +1,9 @@
 export const CONTACT = {
-  phone: '+91 86838 53008',
-  tel: 'tel:+918683853008',
-  whatsapp: 'https://wa.me/918683853008',
+  phone: '+91 85271 67311',
+  tel: 'tel:+918527167311',
+  phone2: '+91 98128 35738',
+  tel2: 'tel:+919812835738',
+  whatsapp: 'https://wa.me/918527167311',
   email: 'info@vedabiosciences.com',
   address: 'F-142, Ground Floor, DSIIDC Phase-2, Bawana Industrial Area, DSIDC Industrial Area Narela, New Delhi – 110040, India',
   map: 'https://www.google.com/maps/search/?api=1&query=F-142+DSIIDC+Phase-2+Bawana+Industrial+Area+Delhi+110040',

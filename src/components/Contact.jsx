@@ -42,7 +42,7 @@ export default function Contact({ product, setProduct, forms, setForms }) {
     <Section id="contact" eyebrow="Request a quote" title="Let’s build your brand together" intro="Tell us what you want to make. We will come back to you on formulation, MOQ, pricing and packaging.">
       <div className="grid gap-6 lg:grid-cols-[.8fr_1.2fr]">
         <div className="min-w-0 space-y-4">
-          {[[MapPin, 'Factory', CONTACT.address, CONTACT.map], [Phone, 'Phone / WhatsApp', CONTACT.phone, CONTACT.tel], [Mail, 'Email', CONTACT.email, `mailto:${CONTACT.email}`]].map(([Icon, t, v, href]) => (
+          {[[MapPin, 'Factory', CONTACT.address, CONTACT.map], [Phone, 'Phone / WhatsApp', CONTACT.phone, CONTACT.tel], [Phone, 'Alternate phone', CONTACT.phone2, CONTACT.tel2], [Mail, 'Email', CONTACT.email, `mailto:${CONTACT.email}`]].map(([Icon, t, v, href]) => (
             <a key={t} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="card lift flex gap-4">
               <Icon className="shrink-0 text-olive" />
               <span className="min-w-0"><span className="label block text-ink/55">{t}</span><span className="mt-1 block font-bold break-words">{v}</span></span>
