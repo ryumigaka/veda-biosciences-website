@@ -23,7 +23,6 @@ export default function Footer() {
             <p className="label text-leaf">Contact</p>
             <p>{CONTACT.address}</p>
             <p><a href={CONTACT.tel} className={link}>{CONTACT.phone}</a></p>
-            <p><a href={CONTACT.tel2} className={link}>{CONTACT.phone2}</a></p>
             <p><a href={`mailto:${CONTACT.email}`} className={`${link} break-all`}>{CONTACT.email}</a></p>
           </address>
         </div>
