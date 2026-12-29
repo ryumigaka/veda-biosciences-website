@@ -1,11 +1,11 @@
-import { photo, video, poster, gallery, rdVideo, rdPoster } from '../photos.js';
+import { photo, video, poster, gallery } from '../photos.js';
 import { PageHero, Block, Reveal, Ticks, Figure, Table } from '../components/ui.jsx';
 
 export function Facility() {
   const pick = gallery.filter((g) => !/store/i.test(g.caption)).slice(1, 5);
   return (
     <>
-      <PageHero crumb="Manufacturing / Facility" title="Our Facility" intro="F-142, DSIIDC Phase-2, Bawana Industrial Area, New Delhi." tabs={[['built', 'Built for supplements'], ['equipment', 'Equipment'], ['capability', 'Capabilities'], ['walk', 'Walkthrough']]} />
+      <PageHero crumb="Manufacturing / Facility" title="Our Facility" intro="F-142, DSIIDC Phase-2, Bawana Industrial Area, New Delhi." tabs={[['built', 'Built for supplements'], ['equipment', 'Equipment'], ['capability', 'Capabilities'], ['walk', 'Lab film']]} />
       <Block id="built" num="01" title="Built for supplements">
         <div className="grid items-center gap-8 md:grid-cols-2">
           <p className="leading-relaxed text-ink/75">Our unit has separate areas for research and development, raw and packing material storage, blending and sieving, and packing, with marked equipment zones and an easy-to-clean floor.</p>
@@ -18,9 +18,12 @@ export function Facility() {
       <Block id="capability" num="03" title="Dosage forms we offer">
         <div className="flex flex-wrap gap-2">{['Powders & protein blends', 'Ready-to-drink beverages', 'Capsules', 'Pectin gummies', 'Effervescent tablets', 'Softgels', 'Tablets', 'Sachets', 'Custom private label & R&D'].map((x) => <Reveal key={x} className="rounded-full border border-line bg-mist px-4 py-2 text-sm font-semibold">{x}</Reveal>)}</div>
       </Block>
-      <Block id="walk" num="04" title="Walk through the facility" tint>
+      <Block id="walk" num="04" title="Lab film and equipment" tint>
         <div className="grid items-center gap-8 lg:grid-cols-[auto_1fr]">
-          <video src={video} poster={poster} controls muted playsInline preload="metadata" aria-label="Walkthrough of the Veda Biosciences facility (no sound)" className="mx-auto max-h-[34rem] max-w-full rounded-3xl bg-night shadow-xl" />
+          <figure className="mx-auto">
+            <video src={video} poster={poster} controls muted playsInline preload="metadata" aria-label="Illustrative film of an R&D lab" className="mx-auto max-h-[34rem] max-w-full rounded-3xl bg-night shadow-xl" />
+            <figcaption className="kicker mt-3 text-center text-ink/55">Illustrative visual</figcaption>
+          </figure>
           <div className="grid gap-4 sm:grid-cols-2">{pick.map((g) => <Figure key={g.caption} src={g.src} caption={/packing|store/i.test(g.caption) ? g.caption : `${g.caption} · 3D illustration`} />)}</div>
         </div>
       </Block>
@@ -62,7 +65,7 @@ export function RdLab() {
       </Block>
       <Block id="film" num="02" title="Lab film" tint>
         <figure className="mx-auto w-fit">
-          <video src={rdVideo} poster={rdPoster} controls muted playsInline preload="metadata" aria-label="Illustrative film of an R&D lab" className="max-h-[36rem] max-w-full rounded-3xl bg-night shadow-xl" />
+          <video src={video} poster={poster} controls muted playsInline preload="metadata" aria-label="Illustrative film of an R&D lab" className="max-h-[36rem] max-w-full rounded-3xl bg-night shadow-xl" />
           <figcaption className="kicker mt-3 text-center text-ink/55">Illustrative visual</figcaption>
         </figure>
       </Block>

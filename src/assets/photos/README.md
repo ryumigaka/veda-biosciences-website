@@ -9,6 +9,6 @@ Drop a file here with one of these names (.jpg, .png or .webp) and rebuild. The 
 | `powders`, `beverages`, `capsules`, `gummies`, `effervescent`, `softgels` | Dosage form cards | One product of that type, plain background |
 | `factory-1-ribbon-blender`, `factory-2-…` | Manufacturing page gallery; the words after the number become the caption | Machines, filling, packing, QC lab |
 
-A `factory.mp4` video also appears on the Manufacturing page, with `factory-poster.jpg` as its cover.
+`rd.mp4` plays on the Facility and R&D Lab pages and faintly behind the home headline, with `rd-poster.jpg` as its cover.
 
 Use only pictures you own or are licensed to use. Do not show stock images as your own facility.
