@@ -23,6 +23,10 @@ export default function Studio({ choice, setChoice, onQuote }) {
   const [colour, setColour] = useState('');
   const [pack, setPack] = useState(0);
   const canvas = useRef(null);
+  const [ready, setReady] = useState(false);
+  // A new product (picked here or from the catalogue) starts from its own pack and colour.
+  const [shown, setShown] = useState(choice);
+  if (shown !== choice) { setShown(choice); setPack(0); setColour(''); }
   const sizes = packSizes(product);
   const size = sizes[Math.min(pack, sizes.length - 1)];
   const hasFlavour = !['Capsule', 'Softgel'].includes(product.format);
@@ -33,7 +37,7 @@ export default function Studio({ choice, setChoice, onQuote }) {
     return { kind: KINDS[product.format], brand, name: product.name, sub: flavour?.[0] ?? product.benefits[0], size, color: colour || s.color, liquid: flavour?.[1] ?? s.liquid };
   }, [product, brand, flavour, size, colour]);
 
-  const pick = (name) => { setChoice(name); setPack(0); setColour(''); };
+  const pick = (name) => setChoice(name);
   const download = () => {
     const a = document.createElement('a');
     a.href = canvas.current.toDataURL('image/png');
@@ -99,8 +103,8 @@ export default function Studio({ choice, setChoice, onQuote }) {
           </div>
 
           <div className="relative min-h-[26rem] bg-[radial-gradient(circle_at_50%_45%,rgb(127_166_46/0.35),transparent_62%)] lg:min-h-full">
-            <button onClick={download} className="btn absolute top-4 right-4 z-10 border border-white/20 bg-white/10 px-4! py-2! text-xs hover:bg-white hover:text-night"><Download size={14} />Download my design</button>
-            <div className="absolute inset-x-0 top-12 bottom-10"><Viewer design={design} canvasRef={canvas} label={`${name} ${product.name}`} fallback={imageOf(product.name)} /></div>
+            <button onClick={download} disabled={!ready} className="disabled:invisible btn absolute top-4 right-4 z-10 border border-white/20 bg-white/10 px-4! py-2! text-xs hover:bg-white hover:text-night"><Download size={14} />Download my design</button>
+            <div className="absolute inset-x-0 top-12 bottom-10"><Viewer design={design} canvasRef={canvas} onReady={setReady} label={`${name} ${product.name}`} fallback={imageOf(product.name)} /></div>
             <p className="kicker absolute bottom-4 left-5 text-white/50">{size}</p>
             <p className="kicker absolute right-5 bottom-4 text-white/50">Drag to <span className="text-white">spin</span></p>
           </div>

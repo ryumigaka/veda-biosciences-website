@@ -198,6 +198,11 @@ export function createStage(canvas, { preserve = false } = {}) {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
     },
-    destroy() { dispose(pack); renderer.dispose(); },
+    // Free the graphics context as well: browsers only allow a handful at once.
+    destroy() {
+      dispose(pack); dispose(shadow);
+      scene.environment.dispose(); pmrem.dispose();
+      renderer.dispose(); renderer.forceContextLoss();
+    },
   };
 }

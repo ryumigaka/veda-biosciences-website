@@ -3,10 +3,13 @@ import { PRODUCTS, CATEGORIES, FORMATS, formatLabel } from '../data.js';
 import { imageOf } from '../products.js';
 import { Reveal } from './ui.jsx';
 
+// Also match ingredients without their bracketed detail, as the ingredient library lists them.
+const searchText = (p) => `${p.name} ${p.ingredients} ${p.ingredients.replace(/\s*\(.*?\)/g, '')}`.toLowerCase();
+
 export default function Catalog({ filter, setFilter, onInquire, onDesign }) {
   const { category, format, query } = filter;
   const q = query.trim().toLowerCase();
-  const list = PRODUCTS.filter((p) => (format === 'All' || p.format === format) && (category === 'All' || p.category === category) && (!q || `${p.name} ${p.ingredients}`.toLowerCase().includes(q)));
+  const list = PRODUCTS.filter((p) => (format === 'All' || p.format === format) && (category === 'All' || p.category === category) && (!q || searchText(p).includes(q)));
   const chip = (on) => `shrink-0 rounded-full border px-3.5 py-2 text-xs font-semibold transition ${on ? 'border-night bg-night text-white' : 'border-line bg-white hover:border-olive'}`;
   return (
     <>
@@ -21,7 +24,10 @@ export default function Catalog({ filter, setFilter, onInquire, onDesign }) {
       <div role="group" aria-label="Dosage format" className="mt-2 flex flex-wrap gap-2">
         {FORMATS.map((f) => <button key={f} onClick={() => setFilter({ ...filter, format: f })} aria-pressed={format === f} className={chip(format === f)}>{f === 'All' ? 'All formats' : formatLabel(f)}</button>)}
       </div>
-      <p role="status" className="mt-6 text-sm text-ink/60">{list.length} of {PRODUCTS.length} products</p>
+      <div className="mt-6 flex flex-wrap items-center gap-3 text-sm">
+        <p role="status" className="text-ink/60">{list.length} of {PRODUCTS.length} products</p>
+        {list.length > 0 && list.length < PRODUCTS.length && <button onClick={() => setFilter({ category: 'All', format: 'All', query: '' })} className="font-semibold text-olive underline">Clear filters</button>}
+      </div>
       {!list.length && <div className="card mt-4 text-center"><p className="font-semibold">No matching product. We can develop it for you.</p><button onClick={() => setFilter({ category: 'All', format: 'All', query: '' })} className="btn-outline mt-4">Clear filters</button></div>}
       <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((p, i) => (

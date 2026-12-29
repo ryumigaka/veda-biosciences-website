@@ -8,7 +8,7 @@ const read = () => (typeof window === 'undefined' ? globalThis.__PATH__ : hashMo
 export const href = (path) => (hashMode ? `#${path}` : path);
 
 export function go(path) {
-  window.history.pushState(null, '', href(path));
+  if (read() !== path) window.history.pushState(null, '', href(path));
   window.dispatchEvent(new PopStateEvent('popstate'));
   window.scrollTo(0, 0);
 }

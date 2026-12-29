@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Phone, MessageCircle } from 'lucide-react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
@@ -25,8 +25,16 @@ export default function App() {
   const [forms, setForms] = useState([]);
   const [choice, setChoice] = useState(PRODUCTS[0].name);
 
-  const quote = (next) => { setProduct(next.product); if (next.notes !== undefined) setNotes(next.notes); go('/request-a-quote'); };
-  const openProducts = () => go('/products');
+  // Notes written by the design tool are dropped when a different product is enquired about.
+  const designNotes = useRef('');
+  const quote = (next) => {
+    setProduct(next.product);
+    if (next.notes !== undefined) { designNotes.current = next.notes; setNotes(next.notes); }
+    else if (notes && notes === designNotes.current) setNotes('');
+    go('/request-a-quote');
+  };
+  // Open the product page at the results, not at the top.
+  const openProducts = () => { go('/products'); setTimeout(() => document.getElementById('directory')?.scrollIntoView(), 50); };
   const contact = (title, crumb) => ({
     view: (
       <>
@@ -63,10 +71,10 @@ export default function App() {
     ...Object.fromEntries(POSTS.map((p) => [`/blog/${p.slug}`, { view: <Post post={p} /> }])),
   };
   const current = path.replace(/(.)\/$/, '$1');
-  const page = routes[current] ?? { view: <PageHero crumb="404" title="Page not found" intro="Use the menu above to find what you need." /> };
+  const page = Object.hasOwn(routes, current) ? routes[current] : { view: <PageHero crumb="404" title="Page not found" intro="Use the menu above to find what you need." /> };
 
   useEffect(() => {
-    const [title, description] = SEO[current] ?? NOT_FOUND;
+    const [title, description] = Object.hasOwn(SEO, current) ? SEO[current] : NOT_FOUND;
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE + current);

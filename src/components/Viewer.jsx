@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // Spinning 3D pack. Three.js is loaded on demand and only animates while on screen.
-export default function Viewer({ design, canvasRef, label, fallback }) {
+export default function Viewer({ design, canvasRef, label, fallback, onReady }) {
   const own = useRef(null);
   const canvas = canvasRef ?? own;
   const stage = useRef(null);
@@ -41,6 +41,8 @@ export default function Viewer({ design, canvasRef, label, fallback }) {
   }, [canvas]);
 
   useEffect(() => { if (state === 'ready') stage.current.set(design); }, [design, state]);
+
+  useEffect(() => { onReady?.(state === 'ready'); }, [state, onReady]);
 
   if (state === 'failed') return fallback ? <img src={fallback} alt={label} className="size-full object-contain" /> : null;
   return <canvas ref={canvas} tabIndex={0} role="img" aria-label={`${label}. Drag or use arrow keys to spin.`} className={`size-full cursor-grab touch-pan-y transition-opacity duration-700 active:cursor-grabbing ${state === 'ready' ? '' : 'opacity-0'}`} />;

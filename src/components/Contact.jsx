@@ -25,7 +25,7 @@ export default function Contact({ product, setProduct, forms, setForms, notes, s
   // There is no server behind this form: it prepares a message the visitor sends themselves.
   const submit = (e) => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.currentTarget));
+    const d = Object.fromEntries([...new FormData(e.currentTarget)].map(([k, v]) => [k, String(v).trim()]));
     setCopied(false);
     setMessage([
       'New manufacturing enquiry for Veda Biosciences',
@@ -53,10 +53,10 @@ export default function Contact({ product, setProduct, forms, setForms, notes, s
         </div>
 
         <form onSubmit={submit} className="card grid content-start gap-4 sm:grid-cols-2 lg:p-9">
-          <Field label="Full name" name="name" required autoComplete="name" />
-          <Field label="Brand / Company name" name="company" required autoComplete="organization" />
-          <Field label="Work email" name="email" type="email" required autoComplete="email" />
-          <Field label="Phone / WhatsApp" name="phone" type="tel" required autoComplete="tel" />
+          <Field label="Full name" name="name" maxLength={80} required autoComplete="name" />
+          <Field label="Brand / Company name" name="company" maxLength={100} required autoComplete="organization" />
+          <Field label="Work email" name="email" maxLength={120} type="email" required autoComplete="email" />
+          <Field label="Phone / WhatsApp" name="phone" maxLength={30} type="tel" required autoComplete="tel" />
           <label className="block text-sm font-semibold">Country
             <select name="country" className="field mt-1.5 font-normal">{COUNTRIES.map((c) => <option key={c}>{c}</option>)}</select>
           </label>
@@ -70,11 +70,11 @@ export default function Contact({ product, setProduct, forms, setForms, notes, s
             </div>
           </fieldset>
           <label className="block text-sm font-semibold sm:col-span-2">Selected product of interest
-            <input list="products" value={product} onChange={(e) => setProduct(e.target.value)} placeholder="Choose “Inquire” on a product, or type here" className={`field mt-1.5 font-normal ${product ? 'border-leaf! bg-leaf/5!' : ''}`} />
+            <input list="products" maxLength={120} value={product} onChange={(e) => setProduct(e.target.value)} placeholder="Choose “Inquire” on a product, or type here" className={`field mt-1.5 font-normal ${product ? 'border-leaf! bg-leaf/5!' : ''}`} />
             <datalist id="products">{PRODUCTS.map((p) => <option key={p.name} value={p.name} />)}</datalist>
           </label>
           <label className="block text-sm font-semibold sm:col-span-2">Notes
-            <textarea name="notes" rows="4" value={notes} onChange={(e) => setNotes(e.target.value)} className="field mt-1.5 font-normal" />
+            <textarea name="notes" rows="4" maxLength={1200} value={notes} onChange={(e) => setNotes(e.target.value)} className="field mt-1.5 font-normal" />
           </label>
           <div className="sm:col-span-2">
             <label
@@ -103,8 +103,8 @@ export default function Contact({ product, setProduct, forms, setForms, notes, s
         <pre className="mt-4 max-h-56 overflow-auto rounded-xl bg-mist p-4 text-sm whitespace-pre-wrap">{message}</pre>
         <div className="mt-5 flex flex-wrap gap-3">
           <a className="btn-primary" target="_blank" rel="noreferrer" href={`${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`}><MessageCircle size={16} />Send on WhatsApp</a>
-          <a className="btn-outline" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent('Manufacturing enquiry')}&body=${encodeURIComponent(message)}`}><Mail size={16} />Send by email</a>
-          <button className="btn-outline" onClick={() => navigator.clipboard?.writeText(message).then(() => setCopied(true))}><Copy size={16} />{copied ? 'Copied' : 'Copy'}</button>
+          <a className="btn-outline" href={`mailto:${CONTACT.email}?subject=${encodeURIComponent('Manufacturing enquiry')}&body=${encodeURIComponent(message.replaceAll('\n', '\r\n'))}`}><Mail size={16} />Send by email</a>
+          <button className="btn-outline" onClick={() => navigator.clipboard?.writeText(message).then(() => setCopied(true), () => {})}><Copy size={16} />{copied ? 'Copied' : 'Copy'}</button>
         </div>
       </Modal>
     </Block>
