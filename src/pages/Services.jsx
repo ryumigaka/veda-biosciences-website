@@ -55,7 +55,7 @@ export function ServiceDetail({ id }) {
     <>
       <PageHero crumb={<><Link to="/services">Services</Link> / {d.title}</>} title={d.title} intro={d.intro} tabs={[['fit', 'Who it suits'], ['roles', 'Who does what']]} />
       <Block id="fit" num="01" title="Who it suits">
-        <div className="grid items-center gap-8 md:grid-cols-2"><Ticks items={d.good} /><Figure src={photo(id === 'custom-formulation' ? 'about' : 'factory-2-ribbon-blender')} caption={id === 'custom-formulation' ? 'R&D lab' : 'Ribbon blender'} /></div>
+        <div className="grid items-center gap-8 md:grid-cols-2"><Ticks items={d.good} /><Figure src={photo(id === 'custom-formulation' ? 'about' : 'factory-2-ribbon-blender')} caption={id === 'custom-formulation' ? 'R&D lab · illustrative visual' : 'Ribbon blender'} /></div>
       </Block>
       <Block id="roles" num="02" title="Who does what" tint>
         <Table caption={d.title} head={['You bring', 'We manage']} rows={[[d.you, d.us]]} />

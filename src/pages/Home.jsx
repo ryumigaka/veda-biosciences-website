@@ -68,7 +68,7 @@ export default function Home({ openCategory }) {
 
       <Block>
         <div className="grid items-center gap-10 md:grid-cols-2">
-          <Figure src={photo('about')} caption="Research & development" />
+          <Figure src={photo('about')} caption="R&D · illustrative visual" />
           <Reveal>
             <h2 className="text-3xl font-extrabold">A manufacturing partner for your brand. <span className="accent">From idea to dispatch.</span></h2>
             <p className="mt-4 mb-5 text-ink/70">Veda Biosciences is a third-party nutraceutical manufacturer. We make nutraceutical, herbal, sports nutrition and functional health products with a strong focus on quality, compliance and consistency.</p>

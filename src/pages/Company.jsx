@@ -2,6 +2,7 @@ import { photo } from '../photos.js';
 import { PageHero, Block, Reveal, Ticks, Figure, Table, Link, ArrowLink } from '../components/ui.jsx';
 import Certificates, { CERTS } from '../components/Certificates.jsx';
 import { CONTACT } from '../data.js';
+import FlagMarquee from '../components/FlagMarquee.jsx';
 
 const Cards = ({ items, cols = 'md:grid-cols-2' }) => (
   <div className={`grid gap-4 ${cols}`}>{items.map(([t, d], i) => <Reveal key={t} delay={(i % 3) * 80} className="card lift"><h3 className="text-lg font-bold">{t}</h3><p className="mt-2 text-sm leading-relaxed text-ink/70">{d}</p></Reveal>)}</div>
@@ -14,7 +15,7 @@ export function Story() {
       <Block id="company" num="01" title="The company">
         <div className="grid items-center gap-8 md:grid-cols-2">
           <p className="leading-relaxed text-ink/75">Veda Biosciences began business in July 2025 in Bawana Industrial Area. We partner with brands to manufacture nutraceutical, herbal, sports nutrition and functional health products. Whether you are a startup or an established company, we support your growth with scalable manufacturing.</p>
-          <Figure src={photo('factory-1-research-and-development-lab')} caption="Our R&D lab" />
+          <Figure src={photo('factory-1-research-and-development-lab')} caption="R&D lab · illustrative visual" />
         </div>
       </Block>
       <Block id="operate" num="02" title="How we operate" tint>
@@ -73,11 +74,19 @@ export function Quality() {
 export function Global() {
   return (
     <>
-      <PageHero crumb="More / Global Presence" title="Global Presence" intro="Manufacturing in India for brands at home and abroad." tabs={[['india', 'Manufacturing from India'], ['why', 'For export brands']]} />
-      <Block id="india" num="01" title="Manufacturing from India">
+      <PageHero crumb="More / Global Presence" title="Global Presence" intro="Manufacturing in India for brands at home and abroad." tabs={[['reach', 'Global reach'], ['india', 'Manufacturing from India'], ['why', 'For export brands']]} />
+      <section id="reach" className="scroll-mt-28 bg-mist py-14 md:py-20">
+        <Reveal className="wrap text-center">
+          <h2 className="text-3xl font-extrabold md:text-4xl">Our reach is <span className="accent">global.</span></h2>
+          <p className="mx-auto mt-3 mb-10 max-w-2xl text-ink/70">Grow your brand beyond India. Markets we can manufacture for include:</p>
+          <FlagMarquee />
+          <p className="mx-auto mt-10 max-w-2xl text-sm text-ink/70">Tell us your destination market early, so documentation, compliance and labelling can be planned.</p>
+        </Reveal>
+      </section>
+      <Block id="india" num="02" title="Manufacturing from India">
         <div className="grid items-center gap-8 md:grid-cols-2"><p className="leading-relaxed text-ink/75">Our EU Halal certificate covers contract manufacturing, formulation, supply and export of nutraceuticals, dietary supplements and beverage premixes. Import rules differ by country, so tell us your destination market early.</p><Figure src={photo('factory-6-packing-area')} caption="Packing area" /></div>
       </Block>
-      <Block id="why" num="02" title="What we bring to an export project" tint>
+      <Block id="why" num="03" title="What we bring to an export project" tint>
         <Ticks items={['FSSAI Central License', 'ISO 22000:2018 food safety management', 'Halal certification', 'Private labelling with your market’s artwork']} />
       </Block>
     </>

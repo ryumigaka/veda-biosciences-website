@@ -1,4 +1,4 @@
-import { photo, video, poster, gallery } from '../photos.js';
+import { photo, video, poster, gallery, rdVideo, rdPoster } from '../photos.js';
 import { PageHero, Block, Reveal, Ticks, Figure, Table } from '../components/ui.jsx';
 
 export function Facility() {
@@ -56,11 +56,17 @@ export function Process() {
 export function RdLab() {
   return (
     <>
-      <PageHero crumb="Manufacturing / R&D Lab" title="R&D Lab" intro="Where formulations, flavours and samples are worked out before production." tabs={[['inside', 'Inside the lab'], ['support', 'Formulation support']]} />
+      <PageHero crumb="Manufacturing / R&D Lab" title="R&D Lab" intro="Where formulations, flavours and samples are worked out before production." tabs={[['inside', 'Inside the lab'], ['film', 'Lab film'], ['support', 'Formulation support']]} />
       <Block id="inside" num="01" title="Inside the lab">
-        <div className="grid gap-5 md:grid-cols-2"><Figure src={photo('about')} caption="Research & development" /><Figure src={photo('factory-9-humidity-chamber')} caption="Humidity chamber" /></div>
+        <div className="grid gap-5 md:grid-cols-2"><Figure src={photo('about')} caption="R&D · illustrative visual" /><Figure src={photo('factory-9-humidity-chamber')} caption="Humidity chamber · illustrative visual" /></div>
       </Block>
-      <Block id="support" num="02" title="What formulation support covers" tint>
+      <Block id="film" num="02" title="Lab film" tint>
+        <figure className="mx-auto w-fit">
+          <video src={rdVideo} poster={rdPoster} controls muted playsInline preload="metadata" aria-label="Illustrative film of an R&D lab" className="max-h-[36rem] max-w-full rounded-3xl bg-night shadow-xl" />
+          <figcaption className="kicker mt-3 text-center text-ink/55">Illustrative visual</figcaption>
+        </figure>
+      </Block>
+      <Block id="support" num="03" title="What formulation support covers">
         <Ticks items={['Selecting ingredients and dosage form', 'Flavour and sweetener profiles', 'Sample preparation for your approval', 'Stability trials', 'Label content aligned with FSSAI requirements']} />
       </Block>
     </>

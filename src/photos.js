@@ -15,3 +15,7 @@ export const gallery = Object.keys(byName)
     const text = words?.replaceAll('-', ' ').replace(' and ', ' & ');
     return { src: byName[name], caption: text ? text[0].toUpperCase() + text.slice(1) : `Facility photo ${number}` };
   });
+
+// R&D lab clip and its stills are illustrative visuals, not photographs.
+export const rdVideo = Object.entries(files).find(([p]) => p.endsWith('/rd.mp4'))?.[1];
+export const rdPoster = byName['rd-poster'];
