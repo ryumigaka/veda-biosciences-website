@@ -9,6 +9,7 @@ npm run dev              # local development
 npm run build            # hosted build in dist/ (vercel.json handles page routes)
 npm run build:preview    # single HTML file in dist-preview/ that opens offline
 npm run render:products  # re-create the product images (needs Playwright + Chromium)
+npm run render:machines  # re-create the machine illustrations
 ```
 
 ## Where to change things
@@ -22,5 +23,5 @@ npm run render:products  # re-create the product images (needs Playwright + Chro
 | Certificates | `src/assets/certs/`, `src/components/Certificates.jsx` |
 | 3D packs and labels | `src/three/pack.js`, colours in `src/theme.js` |
 
-Product images are illustrative 3D renders, not photographs.
+Product and machine images are illustrative 3D renders, not photographs.
 The enquiry form has no server: it prepares a WhatsApp or email message that the visitor sends.

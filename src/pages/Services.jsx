@@ -42,7 +42,7 @@ export function Services() {
       <Block id="how" num="03" title="How we work">
         <div className="grid items-center gap-8 md:grid-cols-2">
           <Ticks items={['We agree the product, pack and quantity before anything is made', 'The manufacturing agreement and KYC documents come first', 'You approve label and artwork before production', 'Every batch goes through in-house quality control']} />
-          <Figure src={photo('factory-5-production-room')} caption="Production room" />
+          <Figure src={photo('factory-5-production-room')} caption="Production room · 3D illustration" />
         </div>
       </Block>
     </>
@@ -55,7 +55,7 @@ export function ServiceDetail({ id }) {
     <>
       <PageHero crumb={<><Link to="/services">Services</Link> / {d.title}</>} title={d.title} intro={d.intro} tabs={[['fit', 'Who it suits'], ['roles', 'Who does what']]} />
       <Block id="fit" num="01" title="Who it suits">
-        <div className="grid items-center gap-8 md:grid-cols-2"><Ticks items={d.good} /><Figure src={photo(id === 'custom-formulation' ? 'about' : 'factory-2-ribbon-blender')} caption={id === 'custom-formulation' ? 'R&D lab · illustrative visual' : 'Ribbon blender'} /></div>
+        <div className="grid items-center gap-8 md:grid-cols-2"><Ticks items={d.good} /><Figure src={photo(id === 'custom-formulation' ? 'about' : 'factory-2-ribbon-blender')} caption={id === 'custom-formulation' ? 'R&D lab · illustrative visual' : 'Ribbon blender · 3D illustration'} /></div>
       </Block>
       <Block id="roles" num="02" title="Who does what" tint>
         <Table caption={d.title} head={['You bring', 'We manage']} rows={[[d.you, d.us]]} />

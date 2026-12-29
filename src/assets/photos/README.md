@@ -1,6 +1,6 @@
 # Photos
 
-Drop a file here with one of these names (.jpg, .png or .webp) and rebuild. It replaces the illustration on the site.
+Drop a file here with one of these names (.jpg, .png or .webp) and rebuild. The `.webp` files for `hero` and `factory-2` to `factory-5` are 3D illustrations: delete the matching one when you add a real photo.
 
 | File name | Where it shows | Suggested shot |
 |---|---|---|

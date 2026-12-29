@@ -94,7 +94,10 @@ export default function Home({ openCategory }) {
       <section className="py-14">
         <Reveal className="wrap">
           <div className="grid overflow-hidden rounded-3xl bg-night text-white md:grid-cols-2">
-            <img src={photo('factory-3-double-cone-blender')} alt="Double cone blender in our production area" loading="lazy" className="size-full max-h-[28rem] object-cover" />
+            <figure className="relative">
+              <img src={photo('factory-3-double-cone-blender')} alt="3D illustration of our double cone blender" loading="lazy" className="size-full max-h-[28rem] object-cover" />
+              <figcaption className="kicker absolute bottom-3 left-3 rounded-full bg-night/75 px-3 py-1.5">Double cone blender · 3D illustration</figcaption>
+            </figure>
             <div className="p-8 md:p-10">
               <h2 className="text-3xl font-extrabold">Inside the facility. <span className="text-leaf">Built for supplements.</span></h2>
               <p className="mt-4 mb-6 text-sm text-white/65">Dedicated areas for development, blending, packing and material storage in Bawana Industrial Area.</p>

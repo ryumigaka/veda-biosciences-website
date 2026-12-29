@@ -9,7 +9,7 @@ export function Facility() {
       <Block id="built" num="01" title="Built for supplements">
         <div className="grid items-center gap-8 md:grid-cols-2">
           <p className="leading-relaxed text-ink/75">Our unit has separate areas for research and development, raw and packing material storage, blending and sieving, and packing, with marked equipment zones and an easy-to-clean floor.</p>
-          <Figure src={photo('hero')} caption="Ribbon blender" />
+          <Figure src={photo('hero')} caption="Ribbon blender · 3D cutaway" />
         </div>
       </Block>
       <Block id="equipment" num="02" title="Core equipment" tint>
@@ -21,7 +21,7 @@ export function Facility() {
       <Block id="walk" num="04" title="Walk through the facility" tint>
         <div className="grid items-center gap-8 lg:grid-cols-[auto_1fr]">
           <video src={video} poster={poster} controls muted playsInline preload="metadata" aria-label="Walkthrough of the Veda Biosciences facility (no sound)" className="mx-auto max-h-[34rem] max-w-full rounded-3xl bg-night shadow-xl" />
-          <div className="grid gap-4 sm:grid-cols-2">{pick.map((g) => <Figure key={g.caption} src={g.src} caption={g.caption} />)}</div>
+          <div className="grid gap-4 sm:grid-cols-2">{pick.map((g) => <Figure key={g.caption} src={g.src} caption={/packing|store/i.test(g.caption) ? g.caption : `${g.caption} · 3D illustration`} />)}</div>
         </div>
       </Block>
     </>
