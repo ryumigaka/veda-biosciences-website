@@ -1,3 +1,9 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.vedabiosciences.com" }], "destination": "https://vedabiosciences.com/:path*", "permanent": true },
+    { "source": "/about", "destination": "/our-story", "permanent": true },
+    { "source": "/manufacturing", "destination": "/facility", "permanent": true }
+  ]
 }

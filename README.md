@@ -6,7 +6,7 @@ React, Vite, Tailwind CSS and three.js.
 ```bash
 npm install
 npm run dev              # local development
-npm run build            # hosted build in dist/ (vercel.json handles page routes)
+npm run build            # hosted build in dist/: one HTML file per page, sitemap.xml and robots.txt
 npm run build:preview    # single HTML file in dist-preview/ that opens offline
 npm run render:products  # re-create the product images (needs Playwright + Chromium)
 npm run render:machines  # re-create the machine illustrations
@@ -17,6 +17,7 @@ npm run render:machines  # re-create the machine illustrations
 | What | File |
 | --- | --- |
 | Phone, email, address, products | `src/data.js` |
+| Page titles and search descriptions | `src/seo.js` |
 | Menu and footer links | `src/site.js` |
 | Page text | `src/pages/` |
 | Factory photos and video | `src/assets/photos/` |

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 
 // Hosted site uses real paths (/products); the single-file preview opens from disk, so it uses #/products.
 const hashMode = import.meta.env.MODE === 'singlefile';
-const read = () => (hashMode ? window.location.hash.slice(1) : window.location.pathname) || '/';
+// At build time there is no window; the prerenderer names the page in globalThis.__PATH__.
+const read = () => (typeof window === 'undefined' ? globalThis.__PATH__ : hashMode ? window.location.hash.slice(1) : window.location.pathname) || '/';
 
 export const href = (path) => (hashMode ? `#${path}` : path);
 

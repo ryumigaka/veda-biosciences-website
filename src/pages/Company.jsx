@@ -103,7 +103,7 @@ export function WhoWeServe() {
   );
 }
 
-const FAQ = [
+export const FAQ = [
   ['Ordering and production', [['What is the minimum order quantity?', 'It depends on the product, format and packaging. Send us a brief for a specific figure.'], ['Which dosage forms do you offer?', 'Powders, ready-to-drink liquids, capsules, pectin gummies, effervescent tablets, softgels, tablets and sachets.'], ['How long does a first order take?', 'It depends on the formulation, packaging and artwork. We confirm a timeline with your quotation.']]],
   ['Formulation and labels', [['Can you develop a custom formulation?', 'Yes, including flavour profiles and stability trials.'], ['Do you help with packaging and artwork?', 'Yes. Pack sizes and packaging are agreed with you and you approve the artwork before production.'], ['What documents do you need?', 'GST, PAN and FSSAI details, followed by a signed manufacturing agreement.']]],
   ['Compliance and export', [['Which certifications do you hold?', 'FSSAI Central License, ISO 22000:2018, ISO 9001:2015, EU Halal and Udyam MSME registration.'], ['Can you manufacture for export?', 'Yes. Tell us your destination market early so documentation and labelling can be planned.']]],

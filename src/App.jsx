@@ -15,6 +15,7 @@ import { Blog, Post, News, Legal, Sitemap, POSTS } from './pages/Articles.jsx';
 import { CONTACT, PRODUCTS } from './data.js';
 import { SERVICES } from './site.js';
 import { go, usePath } from './router.js';
+import { SEO, SITE, NOT_FOUND } from './seo.js';
 
 export default function App() {
   const path = usePath();
@@ -27,7 +28,6 @@ export default function App() {
   const quote = (next) => { setProduct(next.product); if (next.notes !== undefined) setNotes(next.notes); go('/request-a-quote'); };
   const openProducts = () => go('/products');
   const contact = (title, crumb) => ({
-    title,
     view: (
       <>
         <PageHero crumb={crumb} title={title} intro="Tell us what you want to make. We will come back to you on formulation, MOQ, pricing and packaging." />
@@ -38,35 +38,39 @@ export default function App() {
   });
 
   const routes = {
-    '/': { title: '', view: <Home openCategory={(category) => { setFilter({ category, format: 'All', query: '' }); openProducts(); }} /> },
-    '/products': { title: 'Product Categories', view: <Products {...{ filter, setFilter }} onInquire={(p) => quote({ product: p.name })} onDesign={(p) => { setChoice(p.name); document.getElementById('studio')?.scrollIntoView({ behavior: 'smooth' }); }} /> },
-    '/ingredients': { title: 'Ingredient Library', view: <Ingredients {...{ setFilter, openProducts }} /> },
-    '/services': { title: 'Services', view: <Services /> },
-    '/facility': { title: 'Facility', view: <Facility /> },
-    '/process': { title: 'Our Process', view: <Process /> },
-    '/rd-lab': { title: 'R&D Lab', view: <RdLab /> },
-    '/our-story': { title: 'Our Story', view: <Story /> },
-    '/vision-values': { title: 'Vision and Values', view: <Vision /> },
-    '/team': { title: 'Our Teams', view: <Team /> },
-    '/quality': { title: 'Quality and Certificates', view: <Quality /> },
-    '/global-presence': { title: 'Global Presence', view: <Global /> },
-    '/who-we-serve': { title: 'Who We Serve', view: <WhoWeServe /> },
-    '/faq': { title: 'FAQ', view: <Faq /> },
-    '/blog': { title: 'Blog', view: <Blog /> },
-    '/news': { title: 'News', view: <News /> },
-    '/privacy': { title: 'Privacy Policy', view: <Legal kind="privacy" />, bare: true },
-    '/terms': { title: 'Terms and Conditions', view: <Legal kind="terms" />, bare: true },
-    '/sitemap': { title: 'Sitemap', view: <Sitemap extra={[['All services', '/services'], ...SERVICES.map((s) => [s.name, `/services/${s.slug}`])]} />, bare: true },
+    '/': { view: <Home openCategory={(category) => { setFilter({ category, format: 'All', query: '' }); openProducts(); }} /> },
+    '/products': { view: <Products {...{ filter, setFilter }} onInquire={(p) => quote({ product: p.name })} onDesign={(p) => { setChoice(p.name); document.getElementById('studio')?.scrollIntoView({ behavior: 'smooth' }); }} /> },
+    '/ingredients': { view: <Ingredients {...{ setFilter, openProducts }} /> },
+    '/services': { view: <Services /> },
+    '/facility': { view: <Facility /> },
+    '/process': { view: <Process /> },
+    '/rd-lab': { view: <RdLab /> },
+    '/our-story': { view: <Story /> },
+    '/vision-values': { view: <Vision /> },
+    '/team': { view: <Team /> },
+    '/quality': { view: <Quality /> },
+    '/global-presence': { view: <Global /> },
+    '/who-we-serve': { view: <WhoWeServe /> },
+    '/faq': { view: <Faq /> },
+    '/blog': { view: <Blog /> },
+    '/news': { view: <News /> },
+    '/privacy': { view: <Legal kind="privacy" />, bare: true },
+    '/terms': { view: <Legal kind="terms" />, bare: true },
+    '/sitemap': { view: <Sitemap extra={[['All services', '/services'], ...SERVICES.map((s) => [s.name, `/services/${s.slug}`])]} />, bare: true },
     '/contact': contact('Contact Us', 'Contact'),
     '/request-a-quote': contact('Request a Quote', 'Request a Quote'),
-    ...Object.fromEntries(SERVICES.map((s) => [`/services/${s.slug}`, { title: s.name, view: <ServiceDetail id={s.slug} /> }])),
-    ...Object.fromEntries(POSTS.map((p) => [`/blog/${p.slug}`, { title: p.title, view: <Post post={p} /> }])),
+    ...Object.fromEntries(SERVICES.map((s) => [`/services/${s.slug}`, { view: <ServiceDetail id={s.slug} /> }])),
+    ...Object.fromEntries(POSTS.map((p) => [`/blog/${p.slug}`, { view: <Post post={p} /> }])),
   };
-  const page = routes[path.replace(/(.)\/$/, '$1')] ?? { title: 'Page not found', view: <PageHero crumb="404" title="Page not found" intro="Use the menu above to find what you need." /> };
+  const current = path.replace(/(.)\/$/, '$1');
+  const page = routes[current] ?? { view: <PageHero crumb="404" title="Page not found" intro="Use the menu above to find what you need." /> };
 
   useEffect(() => {
-    document.title = page.title ? `${page.title} | Veda Biosciences` : 'Veda Biosciences | Third-Party Nutraceutical Manufacturer in India';
-  }, [page.title]);
+    const [title, description] = SEO[current] ?? NOT_FOUND;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', SITE + current);
+  }, [current]);
 
   return (
     <>
